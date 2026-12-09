@@ -2,7 +2,7 @@
 
 株式会社ニュクス（Nyx Co., Ltd.）の公式サイトです。HTML / CSS / JavaScript のみの静的サイトで、ビルドは不要です。GitHub Pages（`main` ブランチ／ルート）で公開しています。
 
-公開URL: https://nyx-transfer.github.io/nyx-corp-site/
+公開URL: https://nyx-transfer.com/nyx-corp-site/
 
 ## ファイル構成
 
