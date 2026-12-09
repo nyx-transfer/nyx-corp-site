@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜株式会社ニュクス</title>
+<meta name="description" content="株式会社ニュクスへのお問い合わせフォーム。広告企画・プロモーション、グラフィックデザイン、Web制作、SNS運用支援に関するご相談・お見積りのご依頼を承ります。">
+<link rel="canonical" href="https://nyx-transfer.github.io/nyx-corp-site/contact.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社ニュクス">
+<meta property="og:title" content="お問い合わせ｜株式会社ニュクス">
+<meta property="og:description" content="広告・デザイン・Web・SNSに関するご相談・お見積りのご依頼はこちらから。">
+<meta property="og:url" content="https://nyx-transfer.github.io/nyx-corp-site/contact.html">
+<meta property="og:image" content="https://nyx-transfer.github.io/nyx-corp-site/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="株式会社ニュクス トップページ">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M19.8 7.6a9 9 0 1 0 4.9 15.9 10.2 10.2 0 0 1-4.9-15.9z"/></svg>
+      <span class="logo-text"><b>NYX</b><small>株式会社ニュクス</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く"><span></span></button>
+    <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+      <a href="./">トップ<span>TOP</span></a>
+      <a href="services.html">事業内容<span>SERVICES</span></a>
+      <a href="company.html">会社概要<span>COMPANY</span></a>
+      <a class="nav-cta" href="contact.html" aria-current="page">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="breadcrumb"><li><a href="./">トップ</a></li><li>お問い合わせ</li></ol>
+      <p class="eyebrow" style="margin-top:28px">Contact</p>
+      <h1>お問い合わせ</h1>
+      <p>事業内容に関するご相談、お見積りのご依頼、協業のご提案などは、以下のフォームよりお送りください。内容を確認のうえ、担当者よりご連絡いたします。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+
+      <!--
+        お問い合わせフォーム
+        TODO: 送信先メールアドレスは js/main.js の CONTACT_EMAIL で設定しています（現在は仮の info@example.com）。
+              正式なアドレスが決まったら js/main.js の1か所を差し替えてください。
+        ※ GitHub Pages は静的サイトのため、送信ボタンでお使いのメールソフトを起動し、入力内容を本文に入れる方式です。
+          フォーム送信サービス（Formspree 等）を使う場合は、下の <form> に action="（サービスのURL）" method="POST" を設定し、
+          js/main.js のフォーム送信処理を外してください。
+      -->
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">お名前 <span class="req">必須</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+          <p class="error">お名前を入力してください。</p>
+        </div>
+        <div class="field">
+          <label for="f-company">会社名・団体名 <span class="opt">任意</span></label>
+          <input type="text" id="f-company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+          <p class="error">メールアドレスを正しい形式で入力してください。</p>
+        </div>
+        <div class="field">
+          <label for="f-tel">電話番号 <span class="opt">任意</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-category">お問い合わせ種別 <span class="req">必須</span></label>
+          <select id="f-category" name="category" required>
+            <option value="">選択してください</option>
+            <option>広告企画・プロモーションについて</option>
+            <option>グラフィックデザイン制作について</option>
+            <option>Webデザイン・制作について</option>
+            <option>SNS・コンテンツ運用支援について</option>
+            <option>お取引・協業のご相談</option>
+            <option>その他</option>
+          </select>
+          <p class="error">お問い合わせ種別を選択してください。</p>
+        </div>
+        <div class="field">
+          <label for="f-message">お問い合わせ内容 <span class="req">必須</span></label>
+          <textarea id="f-message" name="message" required placeholder="ご相談内容、ご希望の時期、ご予算の目安などをご記入ください。"></textarea>
+          <p class="error">お問い合わせ内容を入力してください。</p>
+        </div>
+        <div class="field">
+          <label class="agree"><input type="checkbox" name="agree" required> <span><a class="text-link" href="#privacy" style="font-size:inherit;letter-spacing:inherit">個人情報の取り扱い</a>に同意します <span class="req">必須</span></span></label>
+          <p class="error">個人情報の取り扱いへの同意が必要です。</p>
+        </div>
+        <p class="form-note">送信ボタンを押すと、お使いのメールソフトが起動し、入力内容が本文に入った状態で表示されます。内容をご確認のうえ、メールソフトから送信してください。</p>
+        <div><button class="btn" type="submit">入力内容を送信する<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside>
+        <div class="side-box">
+          <h2>ご相談いただける内容</h2>
+          <ul>
+            <li>日本市場向けのプロモーション企画</li>
+            <li>ロゴ・チラシ・メニュー・POP等の制作</li>
+            <li>コーポレートサイト・LP・バナー制作</li>
+            <li>Instagram・Threads・X・小紅書・WeChatのコンテンツ制作</li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <h2>メールでのお問い合わせ</h2>
+          <!-- TODO: 表示されるアドレスは js/main.js の CONTACT_EMAIL から自動で入ります -->
+          <p>フォームがご利用になれない場合は、<span data-contact-email>info@example.com</span> まで直接ご連絡ください。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <div class="privacy" id="privacy">
+        <h2>個人情報の取り扱いについて</h2>
+        <p>株式会社ニュクス（以下「当社」）は、お問い合わせフォームでお預かりする個人情報を、以下のとおり取り扱います。</p>
+        <ol>
+          <li>お預かりした個人情報は、お問い合わせへの回答およびご連絡のためにのみ利用します。</li>
+          <li>法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。</li>
+          <li>お預かりした個人情報は、適切に管理し、漏えい・紛失等の防止に努めます。</li>
+          <li>ご本人から個人情報の開示・訂正・削除のご依頼があった場合は、ご本人確認のうえ速やかに対応します。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="./">
+          <svg class="logo-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M19.8 7.6a9 9 0 1 0 4.9 15.9 10.2 10.2 0 0 1-4.9-15.9z"/></svg>
+          <span class="logo-text"><b>NYX</b><small>株式会社ニュクス</small></span>
+        </a>
+        <p>株式会社ニュクス（Nyx Co., Ltd.）<br>東京都港区</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="./">トップ</a>
+        <a href="services.html">事業内容</a>
+        <a href="company.html">会社概要</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 Nyx Co., Ltd.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
