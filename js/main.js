@@ -8,12 +8,46 @@
    *   例) var CONTACT_EMAIL = 'info@nyx-xxxx.co.jp';
    * GitHub Pages は静的サイトのためサーバー送信ができません。
    * 現在は送信ボタンでメールソフトを起動し、入力内容を本文に入れる方式です。
-   * フォーム送信サービス（Formspree 等）を使う場合は、contact.html の
+   * 日本語・繁體中文（zh/）・英語（en/）の全お問い合わせページで共通です。
+   * フォーム送信サービス（Formspree 等）を使う場合は、各 contact.html の
    * <form> に action を設定し、下の submit 処理を外してください。
    * --------------------------------------------------------------- */
   var CONTACT_EMAIL = 'info@example.com';
 
   var root = document.documentElement;
+
+  /* UI messages per language (html lang="ja" / "zh-Hant" / "en") */
+  var I18N = {
+    ja: {
+      menuOpen: 'メニューを開く', menuClose: 'メニューを閉じる',
+      invalid: '未入力または形式が正しくない項目があります。赤く表示された項目をご確認ください。',
+      name: '【お名前】', company: '【会社名】', email: '【メールアドレス】', tel: '【電話番号】', category: '【お問い合わせ種別】', message: '【お問い合わせ内容】',
+      subject: function (cat, name) { return '【お問い合わせ】' + cat + '（' + name + ' 様）'; },
+      opened: 'メールソフトを起動しました。内容をご確認のうえ、メールソフトから送信してください。<br>起動しない場合は {mail} まで直接ご連絡ください。'
+    },
+    'zh-Hant': {
+      menuOpen: '開啟選單', menuClose: '關閉選單',
+      invalid: '部分項目尚未填寫或格式不正確，請檢查以紅色標示的項目。',
+      name: '【姓名】', company: '【公司名稱】', email: '【電郵地址】', tel: '【電話號碼】', category: '【查詢類別】', message: '【查詢內容】',
+      subject: function (cat, name) { return '【查詢】' + cat + '（' + name + '）'; },
+      opened: '已開啟電郵程式。請確認內容後，從電郵程式發送。<br>如未能開啟，請直接發送電郵至 {mail} 與我們聯絡。'
+    },
+    en: {
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      invalid: 'Some fields are missing or invalid. Please check the fields highlighted in red.',
+      name: 'Name: ', company: 'Company: ', email: 'Email: ', tel: 'Phone: ', category: 'Inquiry type: ', message: 'Message:',
+      subject: function (cat, name) { return '[Inquiry] ' + cat + ' (' + name + ')'; },
+      opened: 'Your email app has been opened. Please review the message and send it from your email app.<br>If it did not open, please contact us directly at {mail}.'
+    }
+  };
+  var T = I18N[root.lang] || I18N.ja;
+
+  /* language switcher: keep the current #section when switching language */
+  document.querySelectorAll('.lang-switch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
 
   /* mobile navigation */
   var toggle = document.querySelector('.nav-toggle');
@@ -21,7 +55,7 @@
     toggle.addEventListener('click', function () {
       var open = root.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      toggle.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     });
     document.querySelectorAll('.global-nav a').forEach(function (a) {
       a.addEventListener('click', function () {
@@ -92,30 +126,29 @@
     });
     if (firstBad) {
       status.className = 'form-status show';
-      status.textContent = '未入力または形式が正しくない項目があります。赤く表示された項目をご確認ください。';
+      status.textContent = T.invalid;
       firstBad.focus();
       return;
     }
 
     var f = form.elements;
     var lines = [
-      '【お名前】' + f.name.value.trim(),
-      '【会社名】' + (f.company.value.trim() || '-'),
-      '【メールアドレス】' + f.email.value.trim(),
-      '【電話番号】' + (f.tel.value.trim() || '-'),
-      '【お問い合わせ種別】' + f.category.value,
+      T.name + f.name.value.trim(),
+      T.company + (f.company.value.trim() || '-'),
+      T.email + f.email.value.trim(),
+      T.tel + (f.tel.value.trim() || '-'),
+      T.category + f.category.value,
       '',
-      '【お問い合わせ内容】',
+      T.message,
       f.message.value.trim()
     ];
-    var subject = '【お問い合わせ】' + f.category.value + '（' + f.name.value.trim() + ' 様）';
+    var subject = T.subject(f.category.value, f.name.value.trim());
     var href = 'mailto:' + CONTACT_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n'));
 
     status.className = 'form-status show ok';
-    status.innerHTML = 'メールソフトを起動しました。内容をご確認のうえ、メールソフトから送信してください。<br>' +
-      '起動しない場合は <a class="text-link" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> まで直接ご連絡ください。';
+    status.innerHTML = T.opened.replace('{mail}', '<a class="text-link" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>');
     window.location.href = href;
   });
 })();

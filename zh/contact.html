@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- 繁體中文版：日本語版（/contact.html）の内容を更新したら、こちらも同じ内容に更新してください。 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聯絡我們｜株式会社ニュクス</title>
+<meta name="description" content="株式会社ニュクス查詢表格。歡迎就廣告企劃·宣傳推廣、平面設計、網站製作及社交媒體營運支援提出諮詢或索取報價。">
+<link rel="canonical" href="https://nyxjapan.com/zh/contact.html">
+<link rel="alternate" hreflang="ja" href="https://nyxjapan.com/contact.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/contact.html">
+<link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/contact.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社ニュクス">
+<meta property="og:title" content="聯絡我們｜株式会社ニュクス">
+<meta property="og:description" content="廣告·設計·網站·社交媒體相關諮詢及報價，請由此聯絡。">
+<meta property="og:url" content="https://nyxjapan.com/zh/contact.html">
+<meta property="og:image" content="https://nyxjapan.com/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="株式会社ニュクス 首頁">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M19.8 7.6a9 9 0 1 0 4.9 15.9 10.2 10.2 0 0 1-4.9-15.9z"/></svg>
+      <span class="logo-text"><b>NYX</b><small>株式会社ニュクス</small></span>
+    </a>
+    <nav class="lang-switch" aria-label="語言切換">
+      <a href="../contact.html" lang="ja" hreflang="ja">JP</a>
+      <a href="../zh/contact.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁中</a>
+      <a href="../en/contact.html" lang="en" hreflang="en">EN</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="開啟選單"><span></span></button>
+    <nav class="global-nav" id="global-nav" aria-label="主選單">
+      <a href="./">首頁<span>TOP</span></a>
+      <a href="services.html">業務內容<span>SERVICES</span></a>
+      <a href="company.html">公司概要<span>COMPANY</span></a>
+      <a class="nav-cta" href="contact.html" aria-current="page">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="breadcrumb"><li><a href="./">首頁</a></li><li>聯絡我們</li></ol>
+      <p class="eyebrow" style="margin-top:28px">Contact</p>
+      <h1>聯絡我們</h1>
+      <p>如有業務相關諮詢、報價需求或合作提案等，請透過以下表格發送。我們確認內容後，將由負責人員與您聯絡。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+
+      <!--
+        お問い合わせフォーム
+        TODO: 送信先メールアドレスは js/main.js の CONTACT_EMAIL で設定しています（現在は仮の info@example.com）。
+              正式なアドレスが決まったら js/main.js の1か所を差し替えてください。
+        ※ GitHub Pages は静的サイトのため、送信ボタンでお使いのメールソフトを起動し、入力内容を本文に入れる方式です。
+          フォーム送信サービス（Formspree 等）を使う場合は、下の <form> に action="（サービスのURL）" method="POST" を設定し、
+          js/main.js のフォーム送信処理を外してください。
+      -->
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">姓名 <span class="req">必填</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+          <p class="error">請輸入姓名。</p>
+        </div>
+        <div class="field">
+          <label for="f-company">公司／團體名稱 <span class="opt">選填</span></label>
+          <input type="text" id="f-company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-email">電郵地址 <span class="req">必填</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+          <p class="error">請輸入正確格式的電郵地址。</p>
+        </div>
+        <div class="field">
+          <label for="f-tel">電話號碼 <span class="opt">選填</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-category">查詢類別 <span class="req">必填</span></label>
+          <select id="f-category" name="category" required>
+            <option value="">請選擇</option>
+            <option>關於廣告企劃·宣傳推廣</option>
+            <option>關於平面設計製作</option>
+            <option>關於網站設計·製作</option>
+            <option>關於社交媒體·內容營運支援</option>
+            <option>交易·合作洽談</option>
+            <option>其他</option>
+          </select>
+          <p class="error">請選擇查詢類別。</p>
+        </div>
+        <div class="field">
+          <label for="f-message">查詢內容 <span class="req">必填</span></label>
+          <textarea id="f-message" name="message" required placeholder="請填寫諮詢內容、希望時間及預算範圍等。"></textarea>
+          <p class="error">請輸入查詢內容。</p>
+        </div>
+        <div class="field">
+          <label class="agree"><input type="checkbox" name="agree" required> <span>本人同意<a class="text-link" href="#privacy" style="font-size:inherit;letter-spacing:inherit">個人資料的處理方式</a> <span class="req">必填</span></span></label>
+          <p class="error">必須同意個人資料的處理方式。</p>
+        </div>
+        <p class="form-note">按下發送按鈕後，將會開啟您的電郵程式，並把已輸入的內容填入郵件內文。請確認內容後，從電郵程式發送。</p>
+        <div><button class="btn" type="submit">發送查詢內容<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside>
+        <div class="side-box">
+          <h2>可諮詢的內容</h2>
+          <ul>
+            <li>針對日本市場的宣傳企劃</li>
+            <li>標誌·傳單·菜單·POP等製作</li>
+            <li>企業網站·登陸頁（LP）·橫幅廣告製作</li>
+            <li>Instagram·Threads·X·小紅書·WeChat內容製作</li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <h2>電郵查詢</h2>
+          <!-- TODO: 表示されるアドレスは js/main.js の CONTACT_EMAIL から自動で入ります -->
+          <p>如無法使用表格，請直接發送電郵至 <span data-contact-email>info@example.com</span> 與我們聯絡。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <div class="privacy" id="privacy">
+        <h2>關於個人資料的處理</h2>
+        <p>株式会社ニュクス（以下稱「本公司」）將按以下方式，處理透過查詢表格收集的個人資料。</p>
+        <ol>
+          <li>所收集的個人資料，僅用於回覆查詢及與您聯絡。</li>
+          <li>除法律規定的情況外，未經本人同意，不會向第三方提供。</li>
+          <li>本公司將妥善管理所收集的個人資料，致力防止洩漏、遺失等情況。</li>
+          <li>如本人要求披露、更正或刪除個人資料，本公司將於確認身份後迅速處理。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="./">
+          <svg class="logo-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M19.8 7.6a9 9 0 1 0 4.9 15.9 10.2 10.2 0 0 1-4.9-15.9z"/></svg>
+          <span class="logo-text"><b>NYX</b><small>株式会社ニュクス</small></span>
+        </a>
+        <p>株式会社ニュクス（Nyx Co., Ltd.）<br>東京都港區</p>
+      </div>
+      <nav class="footer-nav" aria-label="頁尾選單">
+        <a href="./">首頁</a>
+        <a href="services.html">業務內容</a>
+        <a href="company.html">公司概要</a>
+        <a href="contact.html">聯絡我們</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 Nyx Co., Ltd.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

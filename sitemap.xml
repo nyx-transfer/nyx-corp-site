@@ -1,7 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nyxjapan.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
-  <url><loc>https://nyxjapan.com/services.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://nyxjapan.com/company.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://nyxjapan.com/contact.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nyxjapan.com/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/services.html</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/company.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/company.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/contact.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/zh/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/zh/services.html</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/zh/company.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/company.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/zh/contact.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/en/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/en/services.html</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/en/company.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/company.html"/>
+  </url>
+  <url>
+    <loc>https://nyxjapan.com/en/contact.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nyxjapan.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nyxjapan.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nyxjapan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nyxjapan.com/contact.html"/>
+  </url>
 </urlset>
