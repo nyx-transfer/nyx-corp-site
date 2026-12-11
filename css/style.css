@@ -208,7 +208,7 @@ main { display: block; padding-top: var(--header-h); }
 .hero {
   position: relative; overflow: hidden; color: var(--kinari);
   min-height: 100svh;
-  padding: calc(var(--header-h) + min(84vw, 470px)) 0 calc(clamp(150px, 46vw, 360px) * .6 + 52px); /* 下の大きなNYXとボタンの間に余白 */
+  padding: calc(var(--header-h) + min(84vw, 470px)) 0 176px; /* 下にSCROLLの合図を置く余白 */
   background: radial-gradient(110% 80% at 72% 30%, var(--kuro) 0%, var(--shikkoku) 78%);
 }
 .hero-art { position: absolute; inset: 0; pointer-events: none; }
@@ -217,9 +217,16 @@ main { display: block; padding-top: var(--header-h); }
   transform: translate3d(0, calc(var(--p, 0) * 90px), 0); will-change: transform;
 }
 .ec-scroll { transform: translate(calc(var(--p, 0) * -112px), calc(var(--p, 0) * 32px)); }
-.hero-big {
-  position: absolute; left: -12px; bottom: -.2em; font-family: var(--serif); font-weight: 600; font-size: clamp(150px, 46vw, 360px); line-height: 1; letter-spacing: .05em;
-  color: transparent; -webkit-text-stroke: 1px rgba(251, 250, 245, .14); white-space: nowrap;
+.hero-cue { /* スクロールの合図: 細い線の上を深緋の光が降りていく */
+  position: absolute; left: 50%; bottom: 30px; z-index: 2; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 14px;
+  font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .42em; text-indent: .42em; line-height: 1;
+  color: rgba(251, 250, 245, .6); opacity: calc(1 - var(--p, 0) * 2.5);
+}
+.hero-cue i { position: relative; display: block; width: 1px; height: 72px; overflow: hidden; background: rgba(251, 250, 245, .16); }
+.hero-cue i::after {
+  content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 18px; border-radius: 2px;
+  background: var(--koki); box-shadow: 0 0 8px rgba(226, 4, 27, .8); transform: translateY(26px);
 }
 .hero .wrap { position: relative; z-index: 2; }
 .hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--red-text); }
@@ -474,7 +481,10 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 
 /* 1) opening */
 .hero-art::before { animation: fade 1s ease-out both; }
-.hero-big { animation: fade 2s .3s ease-out both; }
+.hero-cue { animation: fade 1.2s 2.9s both; }
+.hero-cue i::after { animation: cue 2.6s 3.2s cubic-bezier(.6, 0, .3, 1) infinite; }
+.intro-seen .hero-cue i::after { animation-delay: .4s; }
+@keyframes cue { 0% { transform: translateY(-20px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(76px); opacity: 0; } }
 .ec-orbit { animation: orbitin 1.6s .2s var(--ease) both; }
 .ec-ring { stroke-dasharray: 1; animation: draw 1.6s .3s var(--ease-io) both; }
 .ec-ring2 { animation-delay: .5s; }
@@ -491,7 +501,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .hero-actions { animation: up .9s 2.5s ease-out both; }
 .hero-tate { animation: fade 1.2s 2.8s both; }
 /* 2回目以降の訪問（同一セッション）は開場を省略 */
-.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-big, .hero-en, .hero-lead, .hero-actions, .hero-tate),
+.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-cue, .hero-en, .hero-lead, .hero-actions, .hero-tate),
 .intro-seen .hero h1 .ln > span, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
 
 /* 2) ambient */
@@ -543,6 +553,8 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   .hero { padding-top: calc(var(--header-h) + min(70vw, 520px)); }
   .eclipse { width: min(86vw, 640px); right: -10vw; }
   .hero-actions { flex-direction: row; max-width: none; }
+  /* ボタンが横並びになったら、SCROLLも左揃えの本文と同じ縦の線上に置く */
+  .hero-cue { left: max(32px, calc(50% - 548px)); transform: none; justify-items: start; text-indent: 0; }
   .biz-grid { grid-template-columns: repeat(2, 1fr); }
   .news-list li { grid-template-columns: 140px 1fr; align-items: baseline; }
   .svc-index { grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
@@ -567,8 +579,8 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   .page-hero::after { width: 340px; height: 340px; top: calc(var(--header-h) + 44px); }
 
   /* hero: 左に文字、右に月蝕 */
-  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 50px) 0 210px; min-height: max(760px, 100svh); }
-  .hero-big { font-size: min(21vw, 270px); }
+  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 40px) 0 184px; min-height: max(740px, 100svh); }
+  .hero-cue { bottom: 40px; }
   .hero .wrap > * { max-width: 560px; }
   .hero h1 { font-size: clamp(44px, 4.4vw, 62px); }
   .eclipse { width: min(50vw, 700px); right: max(-20px, calc(50% - 720px)); top: 50%; margin-top: calc(min(50vw, 700px) * -.54); }
