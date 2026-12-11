@@ -221,12 +221,14 @@ main { display: block; padding-top: var(--header-h); }
   position: absolute; left: 50%; bottom: 30px; z-index: 2; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 14px;
   font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .42em; text-indent: .42em; line-height: 1;
-  color: rgba(251, 250, 245, .6); opacity: calc(1 - var(--p, 0) * 2.5);
+  color: rgba(251, 250, 245, .6);
+  opacity: clamp(0, calc(3 - var(--p, 0) * 5), 1); /* 光が線の下まで届いてから消える */
 }
 .hero-cue i { position: relative; display: block; width: 1px; height: 72px; overflow: hidden; background: rgba(251, 250, 245, .16); }
 .hero-cue i::after {
   content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 18px; border-radius: 2px;
-  background: var(--koki); box-shadow: 0 0 8px rgba(226, 4, 27, .8); transform: translateY(26px);
+  background: var(--koki); box-shadow: 0 0 8px rgba(226, 4, 27, .8);
+  transform: translateY(calc(min(var(--p, 0) * 2.5, 1) * 54px)); /* スクロール量に合わせて線を降りる（main.js の --p） */
 }
 .hero .wrap { position: relative; z-index: 2; }
 .hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--red-text); }
@@ -481,10 +483,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 
 /* 1) opening */
 .hero-art::before { animation: fade 1s ease-out both; }
-.hero-cue { animation: fade 1.2s 2.9s both; }
-.hero-cue i::after { animation: cue 2.6s 3.2s cubic-bezier(.6, 0, .3, 1) infinite; }
-.intro-seen .hero-cue i::after { animation-delay: .4s; }
-@keyframes cue { 0% { transform: translateY(-20px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(76px); opacity: 0; } }
+.hero-cue > * { animation: fade 1.2s 2.9s both; } /* 本体の opacity はスクロール用に空けておく */
 .ec-orbit { animation: orbitin 1.6s .2s var(--ease) both; }
 .ec-ring { stroke-dasharray: 1; animation: draw 1.6s .3s var(--ease-io) both; }
 .ec-ring2 { animation-delay: .5s; }
@@ -501,7 +500,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .hero-actions { animation: up .9s 2.5s ease-out both; }
 .hero-tate { animation: fade 1.2s 2.8s both; }
 /* 2回目以降の訪問（同一セッション）は開場を省略 */
-.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-cue, .hero-en, .hero-lead, .hero-actions, .hero-tate),
+.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-cue > *, .hero-en, .hero-lead, .hero-actions, .hero-tate),
 .intro-seen .hero h1 .ln > span, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
 
 /* 2) ambient */
