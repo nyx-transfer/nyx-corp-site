@@ -222,11 +222,11 @@ main { display: block; padding-top: var(--header-h); }
   display: grid; justify-items: center; gap: 14px;
   font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .42em; text-indent: .42em; line-height: 1;
   color: rgba(251, 250, 245, .6);
-  opacity: clamp(0, calc(3 - var(--p, 0) * 5), 1); /* 光が線の下まで届いてから消える */
+  opacity: var(--cue-o, 1); /* 光が線の下まで届いてから消える（main.js） */
 }
-.hero-cue i { --cue: min(var(--p, 0) * 2.5, 1); position: relative; display: block; width: 1px; height: 72px; background: rgba(251, 250, 245, .16); }
+.hero-cue i { position: relative; display: block; width: 1px; height: 72px; background: rgba(251, 250, 245, .16); }
 .hero-cue i::before { /* 光が通ったあとに残る淡い軌跡 */
-  content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--cue) * 54px + 9px);
+  content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--cue, 0) * 54px + 9px);
   background: linear-gradient(180deg, rgba(201, 23, 30, 0), rgba(201, 23, 30, .75));
   box-shadow: 0 0 6px rgba(201, 23, 30, .45);
 }
@@ -234,7 +234,7 @@ main { display: block; padding-top: var(--header-h); }
   content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 18px; border-radius: 3px;
   background: linear-gradient(180deg, rgba(201, 23, 30, .45) 0%, var(--koki) 40%, var(--shojo) 72%, var(--kinari) 100%);
   box-shadow: 0 0 4px 1px rgba(226, 4, 27, .9), 0 0 14px 3px rgba(201, 23, 30, .55), 0 0 30px 8px rgba(201, 23, 30, .25);
-  transform: translateY(calc(var(--cue) * 54px)); /* スクロール量に合わせて線を降りる（main.js の --p） */
+  transform: translateY(calc(var(--cue, 0) * 54px)); /* 画面の中で合図が上がるほど光が降りる（main.js の --cue） */
   animation: cueglow 2.8s ease-in-out infinite alternate;
 }
 @keyframes cueglow {

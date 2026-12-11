@@ -106,6 +106,27 @@
     update();
   }
 
+  /* SCROLL cue: the light travels down its line as the cue itself rises on screen,
+     so it works the same whether the cue starts in view (PC) or below it (phones) */
+  var cue = document.querySelector('.hero-cue');
+  if (cue && !reduce) {
+    var cueTick = false;
+    var cueUpdate = function () {
+      cueTick = false;
+      var r = cue.getBoundingClientRect();
+      var moved = window.innerHeight * 0.94 - r.bottom;           /* px risen past the start line */
+      var t = Math.min(1, Math.max(0, moved / 200));                /* 200px of scroll = full line */
+      var o = Math.min(1, Math.max(0, 1 - (moved - 230) / 120));    /* then fade over 120px */
+      cue.style.setProperty('--cue', t.toFixed(3));
+      cue.style.setProperty('--cue-o', o.toFixed(3));
+    };
+    window.addEventListener('scroll', function () {
+      if (!cueTick) { cueTick = true; window.requestAnimationFrame(cueUpdate); }
+    }, { passive: true });
+    window.addEventListener('resize', cueUpdate);
+    cueUpdate();
+  }
+
   /* cards: soft red light that follows the pointer */
   if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('a.biz-card').forEach(function (el) {
