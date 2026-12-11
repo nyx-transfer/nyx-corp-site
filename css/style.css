@@ -48,7 +48,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--kuro); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--shikkoku); }
 body {
   position: relative;
   font-family: var(--sans);
@@ -56,7 +56,7 @@ body {
   line-height: 2;
   letter-spacing: .04em;
   color: var(--text);
-  background: var(--kuro);
+  background: var(--shikkoku);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "palt" 1;
 }
@@ -84,7 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 }
 /* ページ最上部では夜空に溶け、スクロールすると漆黒のすりガラスになる（main.js が .scrolled を付ける） */
 .scrolled .site-header, .nav-open .site-header {
-  background: rgba(13, 0, 21, .72); border-bottom-color: var(--line-soft);
+  background: rgba(13, 0, 21, .88); border-bottom-color: var(--line-soft);
   -webkit-backdrop-filter: saturate(120%) blur(14px); backdrop-filter: saturate(120%) blur(14px);
 }
 .nav-open .site-header { background: rgba(13, 0, 21, .96); }
@@ -146,8 +146,25 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 
 /* ---------- section scaffolding ---------- */
 main { display: block; padding-top: var(--header-h); }
-.section { padding: 92px 0; position: relative; background: var(--kuro); }
-.section.alt { background: var(--shikkoku); }
+.section { padding: 92px 0; position: relative; background: var(--shikkoku); border-top: 1px solid var(--line-soft); }
+/* 全夜: 灰色の面を使わず、漆黒の上に淡い深緋と葡萄色の光、ヒーローから続く縦の線で区切る */
+.section:not(.alt), .service:nth-of-type(odd) {
+  background:
+    radial-gradient(70% 55% at 0% 0%, rgba(201, 23, 30, .12), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgba(100, 1, 37, .2), transparent 70%),
+    var(--shikkoku);
+}
+.service:nth-of-type(even) {
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(100, 1, 37, .22), transparent 70%),
+    var(--shikkoku);
+}
+.section::before, .service::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(251, 250, 245, .035) 1px, transparent 1px);
+  background-size: calc(100% / 4) 100%;
+}
+.section > .wrap, .service > .wrap { z-index: 1; }
 .section-head { margin-bottom: 48px; position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 14px;
@@ -271,7 +288,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 /* ---------- CTA band: 夜に浮かぶ赤い輪と麻の葉 ---------- */
 .cta-band {
   position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--kinari); isolation: isolate;
-  background: radial-gradient(60% 90% at 50% 50%, var(--kuro), var(--shikkoku) 75%);
+  background: radial-gradient(60% 90% at 50% 50%, rgba(100, 1, 37, .3), var(--shikkoku) 75%);
   border-top: 1px solid var(--line-soft);
 }
 .cta-band::before { /* 皆既の輪 */
@@ -293,8 +310,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .svc-index a { display: flex; align-items: center; gap: 16px; padding: 15px 4px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; color: var(--head); transition: color .3s, padding .3s var(--ease); }
 .svc-index a span { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--red-text); letter-spacing: .14em; }
 
-.service { position: relative; padding: 92px 0; overflow: hidden; background: var(--kuro); }
-.service:nth-of-type(even) { background: var(--shikkoku); }
+.service { position: relative; padding: 92px 0; overflow: hidden; background: var(--shikkoku); border-top: 1px solid var(--line-soft); }
 .service-head { position: relative; display: grid; gap: 8px; padding-top: 34px; }
 .service-head .num {
   position: absolute; right: -6px; top: -78px; z-index: 0; font-family: var(--serif); font-size: clamp(110px, 30vw, 220px); font-weight: 500; line-height: 1;
@@ -317,7 +333,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 /* CSS-only illustration panels (no photos) */
 .visual {
   position: relative; padding: 30px 26px 44px; min-height: 260px; overflow: hidden;
-  background: var(--binro); border: 1px solid var(--line-soft);
+  background: rgba(251, 250, 245, .035); border: 1px solid var(--line);
 }
 .visual::before { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(201, 23, 30, .35); pointer-events: none; }
 .visual figcaption { position: absolute; left: 20px; bottom: 14px; font-size: 11.5px; letter-spacing: .12em; color: var(--usuzumi); }
@@ -397,7 +413,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .opt { border: 1px solid var(--line); color: var(--usuzumi); }
 .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
   width: 100%; min-height: 54px; padding: 13px 16px; font-size: 16px;
-  background: var(--shikkoku); border: 1px solid var(--line); border-radius: var(--r); color: var(--head);
+  background: rgba(251, 250, 245, .04); border: 1px solid var(--line); border-radius: var(--r); color: var(--head);
   transition: border-color .25s, box-shadow .25s;
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--nibi); }
@@ -414,11 +430,11 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .agree { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; cursor: pointer; color: var(--head); }
 .agree input { width: 20px; height: 20px; margin-top: 5px; accent-color: var(--koki); flex: none; }
 .form-note { font-size: 13px; color: var(--usuzumi); line-height: 1.9; }
-.form-status { display: none; padding: 16px 18px; font-size: 14px; border: 1px solid var(--line); border-left: 3px solid var(--karakurenai); background: var(--shikkoku); color: var(--head); }
+.form-status { display: none; padding: 16px 18px; font-size: 14px; border: 1px solid var(--line); border-left: 3px solid var(--karakurenai); background: rgba(251, 250, 245, .04); color: var(--head); }
 .form-status.show { display: block; }
 .form-status.ok { border-left-color: var(--kinari); }
 .contact-grid { display: grid; gap: 48px; }
-.side-box { position: relative; background: var(--shikkoku); padding: 28px 24px; border: 1px solid var(--line-soft); border-top: 1px solid var(--koki); }
+.side-box { position: relative; background: rgba(251, 250, 245, .035); padding: 28px 24px; border: 1px solid var(--line-soft); border-top: 1px solid var(--koki); }
 .side-box h2 { font-family: var(--mincho); font-size: 17px; font-weight: 600; letter-spacing: .1em; color: var(--head); margin-bottom: 12px; }
 .side-box p, .side-box li { font-size: 14px; color: var(--text); line-height: 1.9; }
 .side-box ul li { position: relative; padding-left: 16px; }
