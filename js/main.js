@@ -16,6 +16,11 @@
 
   var root = document.documentElement;
 
+  /* header: transparent at the very top, frosted after scrolling */
+  var setScrolled = function () { root.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', setScrolled, { passive: true });
+  setScrolled();
+
   /* UI messages per language (html lang="ja" / "zh-Hant" / "en") */
   var I18N = {
     ja: {
