@@ -343,17 +343,23 @@ main { display: block; padding-top: var(--header-h); }
 .cta-band h2 { font-family: var(--mincho); font-size: clamp(23px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--kinari); }
 .cta-band p { margin: 18px auto 34px; max-width: 34em; color: rgba(251, 250, 245, .78); }
 
-/* ---------- 紙の面: 夜の中に印刷物のページを挟む（トップの About / 事業一覧） ---------- */
-.section.paper {
+/* ---------- 紙の面: 夜の中に印刷物のページを挟む（トップ About/事業一覧、事業内容の02・04・流れ、会社概要、お問い合わせ） ---------- */
+.section.paper, .service.paper {
   --text: var(--binro); --head: var(--shikkoku); --red-text: var(--koki); --accent2: var(--koki);
+  --karakurenai: var(--koki); --usuzumi: var(--nibi); --ginnezu: var(--kurotsu); /* 紙の上で淡すぎる色を一段濃く */
   --line: rgba(13, 0, 21, .16); --line-soft: rgba(13, 0, 21, .08);
   color: var(--text); color-scheme: light; background: var(--kinari);
 }
 .section.paper.alt { background: var(--zouge); }
-.section.paper::before { background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px); }
+.section.paper::before, .service.paper::before { background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px); }
 .paper .biz-card .ico { color: rgba(13, 0, 21, .45); }
 .paper .biz-card::before { background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(201, 23, 30, .1), transparent 62%); }
 .paper .badge { border-color: rgba(201, 23, 30, .45); }
+.paper .visual, .paper .side-box, .paper .form-status { background: rgba(13, 0, 21, .035); }
+.paper .profile { border-top-color: rgba(13, 0, 21, .5); }
+.paper .field input[type="text"], .paper .field input[type="email"], .paper .field input[type="tel"], .paper .field select, .paper .field textarea { background-color: var(--gofun); }
+.paper .field select option { background: var(--gofun); color: var(--shikkoku); }
+.paper .flow li::before { color: var(--koki); }
 
 /* ---------- services page ---------- */
 .svc-index { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
