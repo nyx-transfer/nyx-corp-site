@@ -224,11 +224,22 @@ main { display: block; padding-top: var(--header-h); }
   color: rgba(251, 250, 245, .6);
   opacity: clamp(0, calc(3 - var(--p, 0) * 5), 1); /* 光が線の下まで届いてから消える */
 }
-.hero-cue i { position: relative; display: block; width: 1px; height: 72px; overflow: hidden; background: rgba(251, 250, 245, .16); }
-.hero-cue i::after {
-  content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 18px; border-radius: 2px;
-  background: var(--koki); box-shadow: 0 0 8px rgba(226, 4, 27, .8);
-  transform: translateY(calc(min(var(--p, 0) * 2.5, 1) * 54px)); /* スクロール量に合わせて線を降りる（main.js の --p） */
+.hero-cue i { --cue: min(var(--p, 0) * 2.5, 1); position: relative; display: block; width: 1px; height: 72px; background: rgba(251, 250, 245, .16); }
+.hero-cue i::before { /* 光が通ったあとに残る淡い軌跡 */
+  content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--cue) * 54px + 9px);
+  background: linear-gradient(180deg, rgba(201, 23, 30, 0), rgba(201, 23, 30, .75));
+  box-shadow: 0 0 6px rgba(201, 23, 30, .45);
+}
+.hero-cue i::after { /* 光の粒: 先端は生成り、尾は深緋。周りに柔らかな光暈 */
+  content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 18px; border-radius: 3px;
+  background: linear-gradient(180deg, rgba(201, 23, 30, .45) 0%, var(--koki) 40%, var(--shojo) 72%, var(--kinari) 100%);
+  box-shadow: 0 0 4px 1px rgba(226, 4, 27, .9), 0 0 14px 3px rgba(201, 23, 30, .55), 0 0 30px 8px rgba(201, 23, 30, .25);
+  transform: translateY(calc(var(--cue) * 54px)); /* スクロール量に合わせて線を降りる（main.js の --p） */
+  animation: cueglow 2.8s ease-in-out infinite alternate;
+}
+@keyframes cueglow {
+  from { box-shadow: 0 0 4px 1px rgba(226, 4, 27, .8), 0 0 12px 2px rgba(201, 23, 30, .45), 0 0 24px 6px rgba(201, 23, 30, .18); }
+  to   { box-shadow: 0 0 5px 1px rgba(226, 4, 27, 1), 0 0 18px 4px rgba(201, 23, 30, .7), 0 0 40px 12px rgba(201, 23, 30, .32); }
 }
 .hero .wrap { position: relative; z-index: 2; }
 .hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--red-text); }
