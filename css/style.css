@@ -26,10 +26,13 @@
   --ginshu: #c85554;      /* 銀朱 */
   --karakurenai: #e95464; /* 韓紅（暗い背景の小さな赤文字用） */
   --ebi: #640125;         /* 葡萄色 */
+  --yamabuki: #f8b500;    /* 山吹色（夜の面で使う第二の差し色） */
+  --zouge: #f8f4e6;       /* 象牙色（紙の面） */
 
   --text: var(--ginnezu);
   --head: var(--kinari);
   --red-text: var(--karakurenai);
+  --accent2: var(--yamabuki); /* 紙の面では深緋に戻す */
   --line: rgba(251, 250, 245, .14);
   --line-soft: rgba(251, 250, 245, .08);
 
@@ -138,7 +141,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ebi); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .btn .arrow { width: 16px; height: 16px; transition: transform .3s var(--ease); }
-.btn-ghost { background: transparent; color: var(--head); border-color: rgba(251, 250, 245, .32); }
+.btn-ghost { background: transparent; color: var(--accent2); border-color: rgba(248, 181, 0, .55); }
 .btn-ghost::before { background: var(--koki); }
 .text-link { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-size: 14px; font-weight: 500; letter-spacing: .1em; padding-bottom: 5px; }
 .text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--koki); transform-origin: left; transition: transform .45s var(--ease); }
@@ -168,9 +171,9 @@ main { display: block; padding-top: var(--header-h); }
 .section-head { margin-bottom: 48px; position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 14px;
-  font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--red-text);
+  font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--accent2);
 }
-.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--koki); flex: none; }
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
 .section-title { margin-top: 16px; font-family: var(--mincho); font-size: clamp(26px, 6.6vw, 42px); font-weight: 600; line-height: 1.6; letter-spacing: .08em; color: var(--head); }
 .section-lead { margin-top: 20px; color: var(--text); max-width: 40em; }
 .center { text-align: center; }
@@ -242,7 +245,7 @@ main { display: block; padding-top: var(--header-h); }
   to   { box-shadow: 0 0 5px 1px rgba(226, 4, 27, 1), 0 0 18px 4px rgba(201, 23, 30, .7), 0 0 40px 12px rgba(201, 23, 30, .32); }
 }
 .hero .wrap { position: relative; z-index: 2; }
-.hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--red-text); }
+.hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--accent2); }
 .hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(31px, 8.4vw, 60px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--kinari); }
 .hero h1 .ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .hero h1 .ln > span { display: inline-block; }
@@ -258,7 +261,7 @@ main { display: block; padding-top: var(--header-h); }
 @keyframes rotin { from { transform: translateY(110%); opacity: 0; } }
 .hero-media { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .3em; color: rgba(251, 250, 245, .32); }
 .hero-media span { transition: color .4s; }
-.hero-media .on { color: var(--karakurenai); text-shadow: 0 0 12px rgba(233, 84, 100, .5); }
+.hero-media .on { color: var(--yamabuki); text-shadow: 0 0 12px rgba(248, 181, 0, .45); }
 /* 月蝕を広告の主視覚に見立てるトンボ（SVG内） */
 .eclipse .kv { transform-box: view-box; transform-origin: 400px 420px; transform: translate(-70px, -34px) scale(.74); }
 /* 媒体名が流れる帯 */
@@ -272,7 +275,8 @@ main { display: block; padding-top: var(--header-h); }
 .mq-small { margin-top: 16px; }
 .mq-small .mq-track { animation-duration: 60s; animation-direction: reverse; }
 .mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(251, 250, 245, .5); }
-.mq-small span:nth-child(even) { color: var(--karakurenai); }
+.mq-small span:nth-child(even) { color: var(--yamabuki); }
+.mq-big i:nth-of-type(even) { background: var(--yamabuki); box-shadow: 0 0 18px rgba(248, 181, 0, .6); }
 @keyframes mq { to { transform: translateX(-50%); } }
 .hero-lead { margin-top: 24px; max-width: 34em; color: rgba(251, 250, 245, .78); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
@@ -283,7 +287,7 @@ main { display: block; padding-top: var(--header-h); }
 .about-copy p + p { margin-top: 1.3em; }
 .pillars { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .pillars li { position: relative; display: grid; grid-template-columns: 88px 1fr; align-items: baseline; gap: 12px; padding: 18px 2px; border-bottom: 1px solid var(--line-soft); }
-.pillars b { font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .3em; color: var(--red-text); }
+.pillars b { font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .3em; color: var(--accent2); }
 .pillars span { font-size: 15px; color: var(--head); }
 
 /* ---------- business grid (top): 細線で区切った夜のグリッド ---------- */
@@ -315,7 +319,7 @@ main { display: block; padding-top: var(--header-h); }
 /* ---------- news ---------- */
 .news-list { border-top: 1px solid var(--line); }
 .news-list li { display: grid; gap: 6px; padding: 24px 2px; border-bottom: 1px solid var(--line-soft); }
-.news-list time { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .16em; color: var(--red-text); }
+.news-list time { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .16em; color: var(--accent2); }
 .news-list p { color: var(--head); }
 .news-list .tag { display: inline-block; margin-right: 12px; padding: 0 10px; font-size: 11px; letter-spacing: .12em; border: 1px solid var(--line); color: var(--ginnezu); vertical-align: 2px; }
 
@@ -334,10 +338,22 @@ main { display: block; padding-top: var(--header-h); }
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: .18; background-image: var(--asanoha); background-size: 24px auto;
   -webkit-mask-image: radial-gradient(50% 70% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(50% 70% at 50% 50%, #000, transparent 75%);
 }
-.cta-band .eyebrow { color: var(--red-text); }
-.cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--koki); flex: none; }
+.cta-band .eyebrow { color: var(--accent2); }
+.cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
 .cta-band h2 { font-family: var(--mincho); font-size: clamp(23px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--kinari); }
 .cta-band p { margin: 18px auto 34px; max-width: 34em; color: rgba(251, 250, 245, .78); }
+
+/* ---------- 紙の面: 夜の中に印刷物のページを挟む（トップの About / 事業一覧） ---------- */
+.section.paper {
+  --text: var(--binro); --head: var(--shikkoku); --red-text: var(--koki); --accent2: var(--koki);
+  --line: rgba(13, 0, 21, .16); --line-soft: rgba(13, 0, 21, .08);
+  color: var(--text); color-scheme: light; background: var(--kinari);
+}
+.section.paper.alt { background: var(--zouge); }
+.section.paper::before { background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px); }
+.paper .biz-card .ico { color: rgba(13, 0, 21, .45); }
+.paper .biz-card::before { background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(201, 23, 30, .1), transparent 62%); }
+.paper .badge { border-color: rgba(201, 23, 30, .45); }
 
 /* ---------- services page ---------- */
 .svc-index { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
@@ -565,7 +581,7 @@ main { display: block; padding-top: var(--header-h); }
 @media (hover: hover) {
   .btn:hover::before { transform: scaleX(1); transform-origin: left; }
   .btn:hover .arrow, .text-link:hover .arrow { transform: translateX(4px); }
-  .btn-ghost:hover { border-color: var(--koki); }
+  .btn-ghost:hover { border-color: var(--koki); color: var(--kinari); }
   .text-link::after { transform: scaleX(.35); }
   .text-link:hover::after, a.biz-card:hover .text-link::after { transform: scaleX(1); }
   a.biz-card:hover::before { opacity: 1; }
