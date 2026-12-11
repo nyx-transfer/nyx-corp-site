@@ -127,6 +127,29 @@
     cueUpdate();
   }
 
+  /* hero headline: the red word turns into media names (ポスター → 広告 → SNS → Web → back) */
+  var rot = document.querySelector('.hero h1 em[data-rot]');
+  if (rot && !reduce) {
+    var words = rot.getAttribute('data-rot').split('|');
+    var marks = document.querySelectorAll('.hero-media span');
+    var h1 = rot.closest('h1');
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); /* screen readers keep the original line */
+    var k = 0;
+    var swap = function () {
+      if (document.hidden) return;
+      k = (k + 1) % words.length;
+      rot.classList.remove('rot-in');
+      rot.classList.add('rot-out');
+      window.setTimeout(function () {
+        rot.textContent = words[k];
+        rot.classList.remove('rot-out');
+        rot.classList.add('rot-in');
+        for (var m = 0; m < marks.length; m++) marks[m].classList.toggle('on', m === k - 1);
+      }, 400);
+    };
+    window.setTimeout(function () { swap(); window.setInterval(swap, 2600); }, root.classList.contains('intro-seen') ? 1600 : 4200);
+  }
+
   /* cards: soft red light that follows the pointer */
   if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('a.biz-card').forEach(function (el) {

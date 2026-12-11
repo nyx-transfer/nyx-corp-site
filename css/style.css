@@ -246,11 +246,36 @@ main { display: block; padding-top: var(--header-h); }
 .hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(31px, 8.4vw, 60px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--kinari); }
 .hero h1 .ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .hero h1 .ln > span { display: inline-block; }
-.hero h1 em { font-style: normal; color: var(--koki); text-shadow: 0 0 34px rgba(226, 4, 27, .35); }
+.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--koki); text-shadow: 0 0 34px rgba(226, 4, 27, .35); }
+.hero h1 em::after { /* 言葉の下に灯る線 */
+  content: ""; position: absolute; left: 0; right: .1em; bottom: .02em; height: 2px;
+  background: linear-gradient(90deg, var(--koki), rgba(201, 23, 30, 0)); box-shadow: 0 0 10px rgba(226, 4, 27, .6);
+}
+/* 見出しの言葉が媒体名に切り替わる（main.js）: 上へ抜けて、下から入る */
+.hero h1 em.rot-out { animation: rotout .4s cubic-bezier(.6, 0, .4, 1) forwards; }
+.hero h1 em.rot-in { animation: rotin .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rotout { to { transform: translateY(-110%); opacity: 0; } }
+@keyframes rotin { from { transform: translateY(110%); opacity: 0; } }
+.hero-media { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .3em; color: rgba(251, 250, 245, .32); }
+.hero-media span { transition: color .4s; }
+.hero-media .on { color: var(--karakurenai); text-shadow: 0 0 12px rgba(233, 84, 100, .5); }
+/* 月蝕を広告の主視覚に見立てるトンボ（SVG内） */
+.eclipse .kv { transform-box: view-box; transform-origin: 400px 420px; transform: translate(-70px, -34px) scale(.74); }
+/* 媒体名が流れる帯 */
+.mq { position: relative; overflow: hidden; padding: 30px 0 26px; border-top: 1px solid rgba(251, 250, 245, .08); }
+.mq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 30% 50%, rgba(201, 23, 30, .14), transparent 70%); }
+.mq-row { overflow: hidden; }
+.mq-track { display: flex; align-items: center; width: max-content; white-space: nowrap; animation: mq 48s linear infinite; }
+.mq-big span { padding: 0 .32em; font-family: var(--serif); font-size: clamp(46px, 8.4vw, 112px); font-weight: 600; line-height: 1.05; letter-spacing: .03em; color: var(--kinari); }
+.mq-big span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px rgba(251, 250, 245, .45); }
+.mq-big i { flex: none; width: clamp(10px, 1.8vw, 24px); height: clamp(10px, 1.8vw, 24px); border-radius: 50%; background: var(--koki); box-shadow: 0 0 18px rgba(226, 4, 27, .7); }
+.mq-small { margin-top: 16px; }
+.mq-small .mq-track { animation-duration: 60s; animation-direction: reverse; }
+.mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(251, 250, 245, .5); }
+.mq-small span:nth-child(even) { color: var(--karakurenai); }
+@keyframes mq { to { transform: translateX(-50%); } }
 .hero-lead { margin-top: 24px; max-width: 34em; color: rgba(251, 250, 245, .78); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
-.hero-tate { display: none; position: absolute; right: 30px; top: calc(var(--header-h) + 70px); z-index: 2; writing-mode: vertical-rl; font-family: var(--mincho); font-size: 12px; letter-spacing: .5em; color: rgba(251, 250, 245, .55); }
-html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-spacing: .3em; }
 
 /* ---------- about ---------- */
 .about-grid { display: grid; gap: 38px; position: relative; z-index: 0; }
@@ -494,7 +519,9 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 
 /* 1) opening */
 .hero-art::before { animation: fade 1s ease-out both; }
-.hero-cue > * { animation: fade 1.2s 2.9s both; } /* 本体の opacity はスクロール用に空けておく */
+.hero-cue > * { animation: fade 1.2s 2.9s both; }
+.hero-media { animation: fade 1.2s 2.6s both; }
+.eclipse .kv { animation: fade 1.6s 2.3s both; } /* 本体の opacity はスクロール用に空けておく */
 .ec-orbit { animation: orbitin 1.6s .2s var(--ease) both; }
 .ec-ring { stroke-dasharray: 1; animation: draw 1.6s .3s var(--ease-io) both; }
 .ec-ring2 { animation-delay: .5s; }
@@ -509,9 +536,8 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .hero h1 .ln ~ .ln > span { animation-delay: 2.08s; }
 .hero-lead { animation: up .9s 2.35s ease-out both; }
 .hero-actions { animation: up .9s 2.5s ease-out both; }
-.hero-tate { animation: fade 1.2s 2.8s both; }
 /* 2回目以降の訪問（同一セッション）は開場を省略 */
-.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-cue > *, .hero-en, .hero-lead, .hero-actions, .hero-tate),
+.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-cue > *, .hero-en, .hero-lead, .hero-actions, .hero-media, .kv),
 .intro-seen .hero h1 .ln > span, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
 
 /* 2) ambient */
@@ -553,6 +579,7 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .eclipse, .ec-scroll { transform: none !important; }
+  .hero-media { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 @media print { body::before { display: none; } .site-header, .global-nav { position: static; } .js .reveal { opacity: 1; transform: none; } }
@@ -591,10 +618,10 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   /* hero: 左に文字、右に月蝕 */
   .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 40px) 0 184px; min-height: max(740px, 100svh); }
   .hero-cue { bottom: 40px; }
+  .eclipse .kv { transform: translate(-14px, 24px) scale(.86); }
   .hero .wrap > * { max-width: 560px; }
   .hero h1 { font-size: clamp(44px, 4.4vw, 62px); }
   .eclipse { width: min(50vw, 700px); right: max(-20px, calc(50% - 720px)); top: 50%; margin-top: calc(min(50vw, 700px) * -.54); }
-  .hero-tate { display: block; top: calc(var(--header-h) + 50px); }
 
   .about-grid { grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: start; }
   .about-grid > :first-child { position: sticky; top: calc(var(--header-h) + 60px); }
