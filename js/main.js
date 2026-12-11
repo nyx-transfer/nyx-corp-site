@@ -84,6 +84,40 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   }
 
+  /* hero: scroll-linked eclipse (--p 0→1) and moon-phase progress */
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce) {
+    var phases = hero.querySelectorAll('.phases li');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var h = hero.offsetHeight || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / (h * 0.85)));
+      hero.style.setProperty('--p', p.toFixed(4));
+      var idx = Math.min(phases.length - 1, Math.floor(p * phases.length));
+      for (var i = 0; i < phases.length; i++) phases[i].classList.toggle('on', i <= idx);
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  } else if (hero) {
+    var first = hero.querySelector('.phases li');
+    if (first) first.classList.add('on');
+  }
+
+  /* cards: soft red light that follows the pointer */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('a.biz-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   /* contact form */
   var form = document.getElementById('contact-form');
   if (!form) return;
