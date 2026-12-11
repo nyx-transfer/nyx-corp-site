@@ -208,7 +208,7 @@ main { display: block; padding-top: var(--header-h); }
 .hero {
   position: relative; overflow: hidden; color: var(--kinari);
   min-height: 100svh;
-  padding: calc(var(--header-h) + min(84vw, 470px)) 0 150px;
+  padding: calc(var(--header-h) + min(84vw, 470px)) 0 110px;
   background: radial-gradient(110% 80% at 72% 30%, var(--kuro) 0%, var(--shikkoku) 78%);
 }
 .hero-art { position: absolute; inset: 0; pointer-events: none; }
@@ -229,17 +229,6 @@ main { display: block; padding-top: var(--header-h); }
 .hero h1 em { font-style: normal; color: var(--koki); text-shadow: 0 0 34px rgba(226, 4, 27, .35); }
 .hero-lead { margin-top: 24px; max-width: 34em; color: rgba(251, 250, 245, .78); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
-.phases {
-  position: absolute; left: 22px; right: 22px; bottom: 34px; z-index: 2; display: flex; justify-content: space-between;
-  font-family: var(--mincho); font-size: 11px; letter-spacing: .2em; color: rgba(251, 250, 245, .5);
-}
-.phases::before { content: ""; position: absolute; left: 10px; right: 10px; top: 10px; height: 1px; background: var(--line); }
-.phases li { position: relative; display: grid; justify-items: center; gap: 6px; transition: color .5s var(--ease); }
-.phases svg { width: 20px; height: 20px; background: var(--shikkoku); border-radius: 50%; transition: color .5s var(--ease), filter .5s; }
-.phases li.on { color: var(--kinari); }
-.phases li.ecl { color: var(--red-text); }
-.phases li.ecl svg { color: var(--koki); }
-.phases li.ecl.on svg { filter: drop-shadow(0 0 6px rgba(226, 4, 27, .8)); }
 .hero-tate { display: none; position: absolute; right: 30px; top: calc(var(--header-h) + 70px); z-index: 2; writing-mode: vertical-rl; font-family: var(--mincho); font-size: 12px; letter-spacing: .5em; color: rgba(251, 250, 245, .55); }
 html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-spacing: .3em; }
 
@@ -500,13 +489,10 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
 .hero h1 .ln ~ .ln > span { animation-delay: 2.08s; }
 .hero-lead { animation: up .9s 2.35s ease-out both; }
 .hero-actions { animation: up .9s 2.5s ease-out both; }
-.phases::before { animation: fade .8s 2.3s both; }
-.phases li { animation: up .5s calc(2.4s + var(--i, 0) * .12s) ease-out both; }
-.phases li:nth-child(2) { --i: 1; } .phases li:nth-child(3) { --i: 2; } .phases li:nth-child(4) { --i: 3; } .phases li:nth-child(5) { --i: 4; }
 .hero-tate { animation: fade 1.2s 2.8s both; }
 /* 2回目以降の訪問（同一セッション）は開場を省略 */
-.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-big, .hero-en, .hero-lead, .hero-actions, .hero-tate, .phases li),
-.intro-seen .hero h1 .ln > span, .intro-seen .phases::before, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
+.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-planet, .ec-kasumi, .hero-big, .hero-en, .hero-lead, .hero-actions, .hero-tate),
+.intro-seen .hero h1 .ln > span, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
 
 /* 2) ambient */
 .ec-breathe { animation: breathe 14s 2.7s ease-in-out infinite alternate; }
@@ -557,7 +543,6 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   .hero { padding-top: calc(var(--header-h) + min(70vw, 520px)); }
   .eclipse { width: min(86vw, 640px); right: -10vw; }
   .hero-actions { flex-direction: row; max-width: none; }
-  .phases { left: auto; right: 32px; width: 440px; }
   .biz-grid { grid-template-columns: repeat(2, 1fr); }
   .news-list li { grid-template-columns: 140px 1fr; align-items: baseline; }
   .svc-index { grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
@@ -582,11 +567,10 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   .page-hero::after { width: 340px; height: 340px; top: calc(var(--header-h) + 44px); }
 
   /* hero: 左に文字、右に月蝕 */
-  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 70px) 0 150px; min-height: max(720px, 100svh); }
+  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 70px) 0 120px; min-height: max(720px, 100svh); }
   .hero .wrap > * { max-width: 560px; }
   .hero h1 { font-size: clamp(44px, 4.4vw, 62px); }
   .eclipse { width: min(50vw, 700px); right: max(-20px, calc(50% - 720px)); top: 50%; margin-top: calc(min(50vw, 700px) * -.54); }
-  .phases { right: max(64px, calc(50% - 520px)); bottom: 40px; }
   .hero-tate { display: block; top: calc(var(--header-h) + 50px); }
 
   .about-grid { grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: start; }
@@ -654,7 +638,6 @@ html:lang(zh-Hant) {
 }
 html:lang(zh-Hant) body { font-feature-settings: normal; }
 html:lang(zh-Hant) .hero h1 { font-size: clamp(25px, 7.2vw, 48px); }
-html:lang(zh-Hant) .phases, html:lang(en) .phases { font-family: "Shippori Mincho", serif; }
 
 /* English: tighter tracking; headings in Cormorant */
 html:lang(en) { --mincho: "Cormorant Garamond", "Times New Roman", serif; }
