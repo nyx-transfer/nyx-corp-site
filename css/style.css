@@ -208,7 +208,7 @@ main { display: block; padding-top: var(--header-h); }
 .hero {
   position: relative; overflow: hidden; color: var(--kinari);
   min-height: 100svh;
-  padding: calc(var(--header-h) + min(84vw, 470px)) 0 110px;
+  padding: calc(var(--header-h) + min(84vw, 470px)) 0 calc(clamp(150px, 46vw, 360px) * .6 + 52px); /* 下の大きなNYXとボタンの間に余白 */
   background: radial-gradient(110% 80% at 72% 30%, var(--kuro) 0%, var(--shikkoku) 78%);
 }
 .hero-art { position: absolute; inset: 0; pointer-events: none; }
@@ -567,7 +567,8 @@ html:lang(en) .hero-tate { font-family: var(--serif); font-size: 13px; letter-sp
   .page-hero::after { width: 340px; height: 340px; top: calc(var(--header-h) + 44px); }
 
   /* hero: 左に文字、右に月蝕 */
-  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 70px) 0 120px; min-height: max(720px, 100svh); }
+  .hero { display: flex; align-items: center; padding: calc(var(--header-h) + 50px) 0 210px; min-height: max(760px, 100svh); }
+  .hero-big { font-size: min(21vw, 270px); }
   .hero .wrap > * { max-width: 560px; }
   .hero h1 { font-size: clamp(44px, 4.4vw, 62px); }
   .eclipse { width: min(50vw, 700px); right: max(-20px, calc(50% - 720px)); top: 50%; margin-top: calc(min(50vw, 700px) * -.54); }
