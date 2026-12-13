@@ -1,12 +1,12 @@
 /* =========================================================
    株式会社ニュクス / Nyx Co., Ltd. — corporate site
    テーマ「月蝕」: 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
-   配色「藤明かり」: 生成りの紙が地（お問い合わせの帯・footer も同じ白）。ヒーローに紅藤の淡い光、事業カードはカーソルの位置に桜色の光
+   配色「墨」: 生成りの紙に漆黒の墨。月も墨で刷り、深緋は小さな差し色だけ（見出しの印・下線・行星・トンボ・SCROLL の光・ボタンのホバー）。事業カードはカーソルの位置に桜色の光
    色はすべて日本の伝統色（和色大辞典 colordic.org/w の値）
      黒 #2b2b2b / 漆黒 #0d0015 / 檳榔子染 #433d3c / 黒橡 #544a47 / 消炭色 #524e4d
      鈍色 #727171 / 薄墨色 #a3a3a2 / 銀鼠 #afafb0 / 生成り色 #fbfaf5 / 胡粉色 #fffffc / 白練 #f3f3f2
      深緋 #c9171e / 猩々緋 #e2041b / 臙脂 #b94047 / 銀朱 #c85554 / 韓紅 #e95464 / 葡萄色 #640125
-     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf / 鴇色 #f4b3c2
+     桜色 #fef4f4 / 鴇色 #f4b3c2
    Mobile-first. No build step. No external libraries.
    ========================================================= */
 
@@ -28,22 +28,18 @@
   --ginshu: #c85554;      /* 銀朱 */
   --karakurenai: #e95464; /* 韓紅（暗い背景の小さな赤文字用） */
   --ebi: #640125;         /* 葡萄色 */
-  --yamabuki: #f8b500;    /* 山吹色（夜の面で使う第二の差し色） */
-  --zouge: #f8f4e6;       /* 象牙色 */
-  --yamabukicha: #c89932; /* 山吹茶（淡い地の上の金） */
-  --sakura: #fef4f4;      /* 桜色（ヒーローの下端・事業カードのホバー） */
-  --benifuji: #cca6bf;    /* 紅藤（ヒーローの淡い光） */
+  --sakura: #fef4f4;      /* 桜色（事業カードのホバー） */
 
   /* 生成りの地の上では、淡すぎる灰と赤を一段濃くする */
   --text: var(--binro);
   --head: var(--shikkoku);
   --red-text: var(--koki);
-  --accent2: var(--koki); /* ヒーローとお問い合わせの帯では山吹茶 */
+  --accent2: var(--koki); /* 見出しの小さな英字ラベル（差し色） */
   --karakurenai: var(--koki); --usuzumi: var(--nibi); --ginnezu: var(--kurotsu);
   --line: rgba(13, 0, 21, .16);
   --line-soft: rgba(13, 0, 21, .08);
 
-  --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.57' viewBox='0 0 24 41.57'%3E%3Cpath d='M-36.00 -20.78L-12.00 -20.78M-24.00 -13.86L-36.00 -20.78M-12.00 -20.78L-24.00 0.00M-24.00 -13.86L-12.00 -20.78M-24.00 0.00L-36.00 -20.78M-24.00 -13.86L-24.00 0.00M-24.00 0.00L-12.00 -20.78M-12.00 -6.93L-24.00 0.00M-12.00 -20.78L0.00 0.00M-12.00 -6.93L-12.00 -20.78M0.00 0.00L-24.00 0.00M-12.00 -6.93L0.00 0.00M-12.00 -20.78L12.00 -20.78M0.00 -13.86L-12.00 -20.78M12.00 -20.78L0.00 0.00M0.00 -13.86L12.00 -20.78M0.00 0.00L-12.00 -20.78M0.00 -13.86L0.00 0.00M0.00 0.00L12.00 -20.78M12.00 -6.93L0.00 0.00M12.00 -20.78L24.00 0.00M12.00 -6.93L12.00 -20.78M24.00 0.00L0.00 0.00M12.00 -6.93L24.00 0.00M12.00 -20.78L36.00 -20.78M24.00 -13.86L12.00 -20.78M36.00 -20.78L24.00 0.00M24.00 -13.86L36.00 -20.78M24.00 0.00L12.00 -20.78M24.00 -13.86L24.00 0.00M24.00 0.00L36.00 -20.78M36.00 -6.93L24.00 0.00M36.00 -20.78L48.00 0.00M36.00 -6.93L36.00 -20.78M48.00 0.00L24.00 0.00M36.00 -6.93L48.00 0.00M36.00 -20.78L60.00 -20.78M48.00 -13.86L36.00 -20.78M60.00 -20.78L48.00 0.00M48.00 -13.86L60.00 -20.78M48.00 0.00L36.00 -20.78M48.00 -13.86L48.00 0.00M48.00 0.00L60.00 -20.78M60.00 -6.93L48.00 0.00M60.00 -20.78L72.00 0.00M60.00 -6.93L60.00 -20.78M72.00 0.00L48.00 0.00M60.00 -6.93L72.00 0.00M60.00 -20.78L84.00 -20.78M72.00 -13.86L60.00 -20.78M84.00 -20.78L72.00 0.00M72.00 -13.86L84.00 -20.78M72.00 0.00L60.00 -20.78M72.00 -13.86L72.00 0.00M72.00 0.00L84.00 -20.78M84.00 -6.93L72.00 0.00M84.00 -20.78L96.00 0.00M84.00 -6.93L84.00 -20.78M96.00 0.00L72.00 0.00M84.00 -6.93L96.00 0.00M-48.00 0.00L-24.00 0.00M-36.00 6.93L-48.00 0.00M-24.00 0.00L-36.00 20.78M-36.00 6.93L-24.00 0.00M-36.00 20.78L-48.00 0.00M-36.00 6.93L-36.00 20.78M-36.00 20.78L-24.00 0.00M-24.00 13.86L-36.00 20.78M-24.00 0.00L-12.00 20.78M-24.00 13.86L-24.00 0.00M-12.00 20.78L-36.00 20.78M-24.00 13.86L-12.00 20.78M-24.00 0.00L0.00 0.00M-12.00 6.93L-24.00 0.00M0.00 0.00L-12.00 20.78M-12.00 6.93L0.00 0.00M-12.00 20.78L-24.00 0.00M-12.00 6.93L-12.00 20.78M-12.00 20.78L0.00 0.00M0.00 13.86L-12.00 20.78M0.00 0.00L12.00 20.78M0.00 13.86L0.00 0.00M12.00 20.78L-12.00 20.78M0.00 13.86L12.00 20.78M0.00 0.00L24.00 0.00M12.00 6.93L0.00 0.00M24.00 0.00L12.00 20.78M12.00 6.93L24.00 0.00M12.00 20.78L0.00 0.00M12.00 6.93L12.00 20.78M12.00 20.78L24.00 0.00M24.00 13.86L12.00 20.78M24.00 0.00L36.00 20.78M24.00 13.86L24.00 0.00M36.00 20.78L12.00 20.78M24.00 13.86L36.00 20.78M24.00 0.00L48.00 0.00M36.00 6.93L24.00 0.00M48.00 0.00L36.00 20.78M36.00 6.93L48.00 0.00M36.00 20.78L24.00 0.00M36.00 6.93L36.00 20.78M36.00 20.78L48.00 0.00M48.00 13.86L36.00 20.78M48.00 0.00L60.00 20.78M48.00 13.86L48.00 0.00M60.00 20.78L36.00 20.78M48.00 13.86L60.00 20.78M48.00 0.00L72.00 0.00M60.00 6.93L48.00 0.00M72.00 0.00L60.00 20.78M60.00 6.93L72.00 0.00M60.00 20.78L48.00 0.00M60.00 6.93L60.00 20.78M60.00 20.78L72.00 0.00M72.00 13.86L60.00 20.78M72.00 0.00L84.00 20.78M72.00 13.86L72.00 0.00M84.00 20.78L60.00 20.78M72.00 13.86L84.00 20.78M-36.00 20.78L-12.00 20.78M-24.00 27.71L-36.00 20.78M-12.00 20.78L-24.00 41.57M-24.00 27.71L-12.00 20.78M-24.00 41.57L-36.00 20.78M-24.00 27.71L-24.00 41.57M-24.00 41.57L-12.00 20.78M-12.00 34.64L-24.00 41.57M-12.00 20.78L0.00 41.57M-12.00 34.64L-12.00 20.78M0.00 41.57L-24.00 41.57M-12.00 34.64L0.00 41.57M-12.00 20.78L12.00 20.78M0.00 27.71L-12.00 20.78M12.00 20.78L0.00 41.57M0.00 27.71L12.00 20.78M0.00 41.57L-12.00 20.78M0.00 27.71L0.00 41.57M0.00 41.57L12.00 20.78M12.00 34.64L0.00 41.57M12.00 20.78L24.00 41.57M12.00 34.64L12.00 20.78M24.00 41.57L0.00 41.57M12.00 34.64L24.00 41.57M12.00 20.78L36.00 20.78M24.00 27.71L12.00 20.78M36.00 20.78L24.00 41.57M24.00 27.71L36.00 20.78M24.00 41.57L12.00 20.78M24.00 27.71L24.00 41.57M24.00 41.57L36.00 20.78M36.00 34.64L24.00 41.57M36.00 20.78L48.00 41.57M36.00 34.64L36.00 20.78M48.00 41.57L24.00 41.57M36.00 34.64L48.00 41.57M36.00 20.78L60.00 20.78M48.00 27.71L36.00 20.78M60.00 20.78L48.00 41.57M48.00 27.71L60.00 20.78M48.00 41.57L36.00 20.78M48.00 27.71L48.00 41.57M48.00 41.57L60.00 20.78M60.00 34.64L48.00 41.57M60.00 20.78L72.00 41.57M60.00 34.64L60.00 20.78M72.00 41.57L48.00 41.57M60.00 34.64L72.00 41.57M60.00 20.78L84.00 20.78M72.00 27.71L60.00 20.78M84.00 20.78L72.00 41.57M72.00 27.71L84.00 20.78M72.00 41.57L60.00 20.78M72.00 27.71L72.00 41.57M72.00 41.57L84.00 20.78M84.00 34.64L72.00 41.57M84.00 20.78L96.00 41.57M84.00 34.64L84.00 20.78M96.00 41.57L72.00 41.57M84.00 34.64L96.00 41.57M-48.00 41.57L-24.00 41.57M-36.00 48.50L-48.00 41.57M-24.00 41.57L-36.00 62.35M-36.00 48.50L-24.00 41.57M-36.00 62.35L-48.00 41.57M-36.00 48.50L-36.00 62.35M-36.00 62.35L-24.00 41.57M-24.00 55.43L-36.00 62.35M-24.00 41.57L-12.00 62.35M-24.00 55.43L-24.00 41.57M-12.00 62.35L-36.00 62.35M-24.00 55.43L-12.00 62.35M-24.00 41.57L0.00 41.57M-12.00 48.50L-24.00 41.57M0.00 41.57L-12.00 62.35M-12.00 48.50L0.00 41.57M-12.00 62.35L-24.00 41.57M-12.00 48.50L-12.00 62.35M-12.00 62.35L0.00 41.57M0.00 55.43L-12.00 62.35M0.00 41.57L12.00 62.35M0.00 55.43L0.00 41.57M12.00 62.35L-12.00 62.35M0.00 55.43L12.00 62.35M0.00 41.57L24.00 41.57M12.00 48.50L0.00 41.57M24.00 41.57L12.00 62.35M12.00 48.50L24.00 41.57M12.00 62.35L0.00 41.57M12.00 48.50L12.00 62.35M12.00 62.35L24.00 41.57M24.00 55.43L12.00 62.35M24.00 41.57L36.00 62.35M24.00 55.43L24.00 41.57M36.00 62.35L12.00 62.35M24.00 55.43L36.00 62.35M24.00 41.57L48.00 41.57M36.00 48.50L24.00 41.57M48.00 41.57L36.00 62.35M36.00 48.50L48.00 41.57M36.00 62.35L24.00 41.57M36.00 48.50L36.00 62.35M36.00 62.35L48.00 41.57M48.00 55.43L36.00 62.35M48.00 41.57L60.00 62.35M48.00 55.43L48.00 41.57M60.00 62.35L36.00 62.35M48.00 55.43L60.00 62.35M48.00 41.57L72.00 41.57M60.00 48.50L48.00 41.57M72.00 41.57L60.00 62.35M60.00 48.50L72.00 41.57M60.00 62.35L48.00 41.57M60.00 48.50L60.00 62.35M60.00 62.35L72.00 41.57M72.00 55.43L60.00 62.35M72.00 41.57L84.00 62.35M72.00 55.43L72.00 41.57M84.00 62.35L60.00 62.35M72.00 55.43L84.00 62.35' fill='none' stroke='%23c85554' stroke-width='.6'/%3E%3C/svg%3E");
+  --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.57' viewBox='0 0 24 41.57'%3E%3Cpath d='M-36.00 -20.78L-12.00 -20.78M-24.00 -13.86L-36.00 -20.78M-12.00 -20.78L-24.00 0.00M-24.00 -13.86L-12.00 -20.78M-24.00 0.00L-36.00 -20.78M-24.00 -13.86L-24.00 0.00M-24.00 0.00L-12.00 -20.78M-12.00 -6.93L-24.00 0.00M-12.00 -20.78L0.00 0.00M-12.00 -6.93L-12.00 -20.78M0.00 0.00L-24.00 0.00M-12.00 -6.93L0.00 0.00M-12.00 -20.78L12.00 -20.78M0.00 -13.86L-12.00 -20.78M12.00 -20.78L0.00 0.00M0.00 -13.86L12.00 -20.78M0.00 0.00L-12.00 -20.78M0.00 -13.86L0.00 0.00M0.00 0.00L12.00 -20.78M12.00 -6.93L0.00 0.00M12.00 -20.78L24.00 0.00M12.00 -6.93L12.00 -20.78M24.00 0.00L0.00 0.00M12.00 -6.93L24.00 0.00M12.00 -20.78L36.00 -20.78M24.00 -13.86L12.00 -20.78M36.00 -20.78L24.00 0.00M24.00 -13.86L36.00 -20.78M24.00 0.00L12.00 -20.78M24.00 -13.86L24.00 0.00M24.00 0.00L36.00 -20.78M36.00 -6.93L24.00 0.00M36.00 -20.78L48.00 0.00M36.00 -6.93L36.00 -20.78M48.00 0.00L24.00 0.00M36.00 -6.93L48.00 0.00M36.00 -20.78L60.00 -20.78M48.00 -13.86L36.00 -20.78M60.00 -20.78L48.00 0.00M48.00 -13.86L60.00 -20.78M48.00 0.00L36.00 -20.78M48.00 -13.86L48.00 0.00M48.00 0.00L60.00 -20.78M60.00 -6.93L48.00 0.00M60.00 -20.78L72.00 0.00M60.00 -6.93L60.00 -20.78M72.00 0.00L48.00 0.00M60.00 -6.93L72.00 0.00M60.00 -20.78L84.00 -20.78M72.00 -13.86L60.00 -20.78M84.00 -20.78L72.00 0.00M72.00 -13.86L84.00 -20.78M72.00 0.00L60.00 -20.78M72.00 -13.86L72.00 0.00M72.00 0.00L84.00 -20.78M84.00 -6.93L72.00 0.00M84.00 -20.78L96.00 0.00M84.00 -6.93L84.00 -20.78M96.00 0.00L72.00 0.00M84.00 -6.93L96.00 0.00M-48.00 0.00L-24.00 0.00M-36.00 6.93L-48.00 0.00M-24.00 0.00L-36.00 20.78M-36.00 6.93L-24.00 0.00M-36.00 20.78L-48.00 0.00M-36.00 6.93L-36.00 20.78M-36.00 20.78L-24.00 0.00M-24.00 13.86L-36.00 20.78M-24.00 0.00L-12.00 20.78M-24.00 13.86L-24.00 0.00M-12.00 20.78L-36.00 20.78M-24.00 13.86L-12.00 20.78M-24.00 0.00L0.00 0.00M-12.00 6.93L-24.00 0.00M0.00 0.00L-12.00 20.78M-12.00 6.93L0.00 0.00M-12.00 20.78L-24.00 0.00M-12.00 6.93L-12.00 20.78M-12.00 20.78L0.00 0.00M0.00 13.86L-12.00 20.78M0.00 0.00L12.00 20.78M0.00 13.86L0.00 0.00M12.00 20.78L-12.00 20.78M0.00 13.86L12.00 20.78M0.00 0.00L24.00 0.00M12.00 6.93L0.00 0.00M24.00 0.00L12.00 20.78M12.00 6.93L24.00 0.00M12.00 20.78L0.00 0.00M12.00 6.93L12.00 20.78M12.00 20.78L24.00 0.00M24.00 13.86L12.00 20.78M24.00 0.00L36.00 20.78M24.00 13.86L24.00 0.00M36.00 20.78L12.00 20.78M24.00 13.86L36.00 20.78M24.00 0.00L48.00 0.00M36.00 6.93L24.00 0.00M48.00 0.00L36.00 20.78M36.00 6.93L48.00 0.00M36.00 20.78L24.00 0.00M36.00 6.93L36.00 20.78M36.00 20.78L48.00 0.00M48.00 13.86L36.00 20.78M48.00 0.00L60.00 20.78M48.00 13.86L48.00 0.00M60.00 20.78L36.00 20.78M48.00 13.86L60.00 20.78M48.00 0.00L72.00 0.00M60.00 6.93L48.00 0.00M72.00 0.00L60.00 20.78M60.00 6.93L72.00 0.00M60.00 20.78L48.00 0.00M60.00 6.93L60.00 20.78M60.00 20.78L72.00 0.00M72.00 13.86L60.00 20.78M72.00 0.00L84.00 20.78M72.00 13.86L72.00 0.00M84.00 20.78L60.00 20.78M72.00 13.86L84.00 20.78M-36.00 20.78L-12.00 20.78M-24.00 27.71L-36.00 20.78M-12.00 20.78L-24.00 41.57M-24.00 27.71L-12.00 20.78M-24.00 41.57L-36.00 20.78M-24.00 27.71L-24.00 41.57M-24.00 41.57L-12.00 20.78M-12.00 34.64L-24.00 41.57M-12.00 20.78L0.00 41.57M-12.00 34.64L-12.00 20.78M0.00 41.57L-24.00 41.57M-12.00 34.64L0.00 41.57M-12.00 20.78L12.00 20.78M0.00 27.71L-12.00 20.78M12.00 20.78L0.00 41.57M0.00 27.71L12.00 20.78M0.00 41.57L-12.00 20.78M0.00 27.71L0.00 41.57M0.00 41.57L12.00 20.78M12.00 34.64L0.00 41.57M12.00 20.78L24.00 41.57M12.00 34.64L12.00 20.78M24.00 41.57L0.00 41.57M12.00 34.64L24.00 41.57M12.00 20.78L36.00 20.78M24.00 27.71L12.00 20.78M36.00 20.78L24.00 41.57M24.00 27.71L36.00 20.78M24.00 41.57L12.00 20.78M24.00 27.71L24.00 41.57M24.00 41.57L36.00 20.78M36.00 34.64L24.00 41.57M36.00 20.78L48.00 41.57M36.00 34.64L36.00 20.78M48.00 41.57L24.00 41.57M36.00 34.64L48.00 41.57M36.00 20.78L60.00 20.78M48.00 27.71L36.00 20.78M60.00 20.78L48.00 41.57M48.00 27.71L60.00 20.78M48.00 41.57L36.00 20.78M48.00 27.71L48.00 41.57M48.00 41.57L60.00 20.78M60.00 34.64L48.00 41.57M60.00 20.78L72.00 41.57M60.00 34.64L60.00 20.78M72.00 41.57L48.00 41.57M60.00 34.64L72.00 41.57M60.00 20.78L84.00 20.78M72.00 27.71L60.00 20.78M84.00 20.78L72.00 41.57M72.00 27.71L84.00 20.78M72.00 41.57L60.00 20.78M72.00 27.71L72.00 41.57M72.00 41.57L84.00 20.78M84.00 34.64L72.00 41.57M84.00 20.78L96.00 41.57M84.00 34.64L84.00 20.78M96.00 41.57L72.00 41.57M84.00 34.64L96.00 41.57M-48.00 41.57L-24.00 41.57M-36.00 48.50L-48.00 41.57M-24.00 41.57L-36.00 62.35M-36.00 48.50L-24.00 41.57M-36.00 62.35L-48.00 41.57M-36.00 48.50L-36.00 62.35M-36.00 62.35L-24.00 41.57M-24.00 55.43L-36.00 62.35M-24.00 41.57L-12.00 62.35M-24.00 55.43L-24.00 41.57M-12.00 62.35L-36.00 62.35M-24.00 55.43L-12.00 62.35M-24.00 41.57L0.00 41.57M-12.00 48.50L-24.00 41.57M0.00 41.57L-12.00 62.35M-12.00 48.50L0.00 41.57M-12.00 62.35L-24.00 41.57M-12.00 48.50L-12.00 62.35M-12.00 62.35L0.00 41.57M0.00 55.43L-12.00 62.35M0.00 41.57L12.00 62.35M0.00 55.43L0.00 41.57M12.00 62.35L-12.00 62.35M0.00 55.43L12.00 62.35M0.00 41.57L24.00 41.57M12.00 48.50L0.00 41.57M24.00 41.57L12.00 62.35M12.00 48.50L24.00 41.57M12.00 62.35L0.00 41.57M12.00 48.50L12.00 62.35M12.00 62.35L24.00 41.57M24.00 55.43L12.00 62.35M24.00 41.57L36.00 62.35M24.00 55.43L24.00 41.57M36.00 62.35L12.00 62.35M24.00 55.43L36.00 62.35M24.00 41.57L48.00 41.57M36.00 48.50L24.00 41.57M48.00 41.57L36.00 62.35M36.00 48.50L48.00 41.57M36.00 62.35L24.00 41.57M36.00 48.50L36.00 62.35M36.00 62.35L48.00 41.57M48.00 55.43L36.00 62.35M48.00 41.57L60.00 62.35M48.00 55.43L48.00 41.57M60.00 62.35L36.00 62.35M48.00 55.43L60.00 62.35M48.00 41.57L72.00 41.57M60.00 48.50L48.00 41.57M72.00 41.57L60.00 62.35M60.00 48.50L72.00 41.57M60.00 62.35L48.00 41.57M60.00 48.50L60.00 62.35M60.00 62.35L72.00 41.57M72.00 55.43L60.00 62.35M72.00 41.57L84.00 62.35M72.00 55.43L72.00 41.57M84.00 62.35L60.00 62.35M72.00 55.43L84.00 62.35' fill='none' stroke='%230d0015' stroke-width='.6'/%3E%3C/svg%3E");
 
   --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
   --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
@@ -135,20 +131,20 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 .global-nav a span { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .24em; color: var(--red-text); }
 .global-nav a[aria-current="page"] { color: var(--red-text); }
 .global-nav .nav-cta[aria-current="page"] { color: var(--kinari); }
-.global-nav .nav-cta { margin-top: 22px; justify-content: center; border: 0; background: var(--koki); color: var(--kinari); font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .14em; }
+.global-nav .nav-cta { margin-top: 22px; justify-content: center; border: 0; background: var(--shikkoku); color: var(--kinari); font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .14em; }
 
 /* ---------- buttons ---------- */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
   min-height: 56px; padding: 0 34px; border-radius: var(--r);
   font-size: 14.5px; font-weight: 500; letter-spacing: .14em;
-  background: var(--koki); color: var(--kinari); border: 1px solid var(--koki); cursor: pointer; overflow: hidden; isolation: isolate;
+  background: var(--shikkoku); color: var(--kinari); border: 1px solid var(--shikkoku); cursor: pointer; overflow: hidden; isolation: isolate;
   transition: color .35s var(--ease), border-color .35s var(--ease);
 }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ebi); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--koki); /* ホバーで深緋が満ちる */ transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .btn .arrow { width: 16px; height: 16px; transition: transform .3s var(--ease); }
-.btn-ghost { background: transparent; color: var(--head); border-color: rgba(200, 153, 50, .7); }
-.btn-ghost::before { background: var(--koki); }
+.btn-ghost { background: transparent; color: var(--head); border-color: rgba(13, 0, 21, .35); }
+.btn-ghost::before { background: var(--shikkoku); }
 .text-link { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-size: 14px; font-weight: 500; letter-spacing: .1em; padding-bottom: 5px; }
 .text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--koki); transform-origin: left; transition: transform .45s var(--ease); }
 .text-link .arrow { width: 14px; height: 14px; transition: transform .25s var(--ease); color: var(--red-text); }
@@ -182,33 +178,33 @@ main { display: block; padding-top: var(--header-h); }
   background-size: calc(100% / 4) 100%;
 }
 
-/* page hero (sub pages): 紅藤の淡い光に小さな月蝕 */
+/* page hero (sub pages): 生成りの紙に墨の小さな月蝕 */
 .page-hero {
-  position: relative; padding: calc(var(--header-h) + 76px) 0 96px; overflow: hidden; --accent2: var(--yamabukicha);
-  background: radial-gradient(70% 75% at 74% 38%, rgba(204, 166, 191, .38), transparent 72%), linear-gradient(180deg, var(--gofun), var(--sakura));
+  position: relative; padding: calc(var(--header-h) + 76px) 0 96px; overflow: hidden;
+  background: var(--kinari);
   border-bottom: 1px solid var(--line-soft);
 }
 .page-hero::after {
   content: ""; position: absolute; right: max(-90px, calc(50% - 660px)); top: calc(var(--header-h) + 30px); width: 260px; height: 260px; border-radius: 50%; pointer-events: none;
   background:
     radial-gradient(circle at 68% 40%, rgba(251, 250, 245, .94) 0 49.5%, transparent 50%),
-    radial-gradient(circle at 38% 34%, var(--shojo), var(--koki) 46%, var(--ebi) 100%);
-  box-shadow: 0 0 70px 6px rgba(201, 23, 30, .12);
-  outline: 1px solid rgba(200, 153, 50, .5); outline-offset: 26px; /* 山吹茶の細い輪 */
+    radial-gradient(circle at 38% 34%, var(--kurotsu), var(--kuro) 46%, var(--shikkoku) 100%);
+  box-shadow: 0 0 70px 6px rgba(13, 0, 21, .08);
+  outline: 1px solid rgba(13, 0, 21, .2); outline-offset: 26px; /* 墨の細い輪 */
 }
 .page-hero .wrap { z-index: 1; }
 .page-hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(32px, 8vw, 54px); font-weight: 600; letter-spacing: .14em; line-height: 1.4; color: var(--head); }
-.page-hero p { margin-top: 20px; color: var(--text); max-width: 38em; }
+.page-hero p:not(.eyebrow) { margin-top: 20px; color: var(--text); max-width: 38em; }
 .breadcrumb { display: flex; gap: 10px; font-size: 12px; color: var(--usuzumi); letter-spacing: .08em; }
 .breadcrumb a { color: var(--ginnezu); }
 .breadcrumb li + li::before { content: "/"; margin-right: 10px; color: var(--nibi); }
 
 /* ---------- top: hero（月蝕） ---------- */
 .hero {
-  position: relative; overflow: hidden; color: var(--shikkoku); --accent2: var(--yamabukicha);
+  position: relative; overflow: hidden; color: var(--shikkoku);
   min-height: 100svh;
   padding: calc(var(--header-h) + min(84vw, 470px)) 0 176px; /* 下にSCROLLの合図を置く余白 */
-  background: radial-gradient(70% 75% at 74% 38%, rgba(204, 166, 191, .38), transparent 72%), linear-gradient(180deg, var(--gofun), var(--sakura));
+  background: var(--kinari);
 }
 .hero-art { position: absolute; inset: 0; pointer-events: none; }
 .eclipse {
@@ -245,10 +241,10 @@ main { display: block; padding-top: var(--header-h); }
 .hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(31px, 8.4vw, 60px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--shikkoku); }
 .hero h1 .ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .hero h1 .ln > span { display: inline-block; }
-.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--yamabukicha); } /* 輪転する言葉は山吹茶 */
+.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--shikkoku); } /* 輪転する言葉は墨、下線だけ深緋 */
 .hero h1 em::after { /* 言葉の下に灯る線 */
   content: ""; position: absolute; left: 0; right: .1em; bottom: .02em; height: 2px;
-  background: linear-gradient(90deg, var(--yamabukicha), rgba(200, 153, 50, 0));
+  background: linear-gradient(90deg, var(--koki), rgba(201, 23, 30, 0));
 }
 /* 見出しの言葉が媒体名に切り替わる（main.js）: 上へ抜けて、下から入る */
 .hero h1 em.rot-out { animation: rotout .4s cubic-bezier(.6, 0, .4, 1) forwards; }
@@ -257,7 +253,7 @@ main { display: block; padding-top: var(--header-h); }
 @keyframes rotin { from { transform: translateY(110%); opacity: 0; } }
 .hero-media { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .3em; color: rgba(13, 0, 21, .32); }
 .hero-media span { transition: color .4s; }
-.hero-media .on { color: var(--yamabukicha); }
+.hero-media .on { color: var(--koki); }
 /* 月蝕を広告の主視覚に見立てるトンボ（SVG内） */
 .eclipse .kv { transform-box: view-box; transform-origin: 400px 420px; transform: translate(-70px, -34px) scale(.74); }
 /* 媒体名が流れる帯 */
@@ -266,12 +262,12 @@ main { display: block; padding-top: var(--header-h); }
 .mq-track { display: flex; align-items: center; width: max-content; white-space: nowrap; animation: mq 48s linear infinite; }
 .mq-big span { padding: 0 .32em; font-family: var(--serif); font-size: clamp(46px, 8.4vw, 112px); font-weight: 600; line-height: 1.05; letter-spacing: .03em; color: var(--shikkoku); }
 .mq-big span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px rgba(13, 0, 21, .45); }
-.mq-big i { flex: none; width: clamp(10px, 1.8vw, 24px); height: clamp(10px, 1.8vw, 24px); border-radius: 50%; background: var(--koki); }
+.mq-big i { flex: none; width: clamp(10px, 1.8vw, 24px); height: clamp(10px, 1.8vw, 24px); border-radius: 50%; background: var(--shikkoku); }
 .mq-small { margin-top: 16px; }
 .mq-small .mq-track { animation-duration: 60s; animation-direction: reverse; }
 .mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(13, 0, 21, .5); }
-.mq-small span:nth-child(even) { color: var(--yamabukicha); }
-.mq-big i:nth-of-type(even) { background: var(--yamabukicha); }
+.mq-small span:nth-child(even) { color: var(--shikkoku); }
+.mq-big i:nth-of-type(even) { background: var(--koki); } /* 墨と深緋の点が交互に */
 @keyframes mq { to { transform: translateX(-50%); } }
 .hero-lead { margin-top: 24px; max-width: 34em; color: var(--binro); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
@@ -300,7 +296,7 @@ main { display: block; padding-top: var(--header-h); }
 .biz-card::after { /* 上辺の深緋の線 */
   content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--koki); transform: scaleX(.12); transform-origin: left; transition: transform .7s var(--ease-io);
 }
-.biz-card .num { font-family: var(--serif); font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: .02em; color: var(--koki); order: -2; }
+.biz-card .num { font-family: var(--serif); font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: .02em; color: var(--shikkoku); order: -2; }
 .biz-card h3 { font-family: var(--mincho); font-size: 19px; font-weight: 600; letter-spacing: .06em; line-height: 1.6; color: var(--head); margin-top: 8px; }
 .biz-card p { font-size: 14.5px; color: var(--text); line-height: 1.95; }
 .biz-card .ico { position: absolute; right: 24px; top: 34px; width: 38px; height: 38px; color: rgba(13, 0, 21, .45); }
@@ -318,16 +314,16 @@ main { display: block; padding-top: var(--header-h); }
 .news-list p { color: var(--head); }
 .news-list .tag { display: inline-block; margin-right: 12px; padding: 0 10px; font-size: 11px; letter-spacing: .12em; border: 1px solid var(--line); color: var(--ginnezu); vertical-align: 2px; }
 
-/* ---------- CTA band: 白い紙に浮かぶ山吹茶の輪と麻の葉 ---------- */
+/* ---------- CTA band: 白い紙に浮かぶ墨の輪と麻の葉 ---------- */
 .cta-band {
-  position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--shikkoku); isolation: isolate; --accent2: var(--yamabukicha);
+  position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--shikkoku); isolation: isolate;
   background: var(--kinari);
   border-top: 1px solid var(--line-soft);
 }
 .cta-band::before { /* 皆既の輪 */
   content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(560px, 120vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, var(--kinari) 0 58%, transparent 59%);
-  box-shadow: 0 0 0 1px rgba(200, 153, 50, .75), 0 0 60px 6px rgba(248, 181, 0, .14), inset 0 0 50px rgba(248, 181, 0, .12);
+  box-shadow: 0 0 0 1px rgba(13, 0, 21, .28), 0 0 60px 6px rgba(13, 0, 21, .04);
 }
 .cta-band::after {
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: .07; background-image: var(--asanoha); background-size: 24px auto;
@@ -349,7 +345,7 @@ main { display: block; padding-top: var(--header-h); }
 .service-head { --num: clamp(110px, 30vw, 220px); position: relative; display: grid; gap: 8px; padding-top: 34px; padding-right: calc(var(--num) * .86 + 16px); }
 .service-head .num {
   position: absolute; right: -6px; top: -78px; z-index: 0; font-family: var(--serif); font-size: var(--num); font-weight: 500; line-height: 1;
-  color: transparent; -webkit-text-stroke: 1px rgba(201, 23, 30, .45); letter-spacing: 0; pointer-events: none;
+  color: transparent; -webkit-text-stroke: 1px rgba(13, 0, 21, .2); letter-spacing: 0; pointer-events: none;
 }
 .service-head .en { position: relative; font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .3em; color: var(--red-text); text-transform: uppercase; }
 .service-head h2 { position: relative; font-family: var(--mincho); font-size: clamp(25px, 6.4vw, 38px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--head); }
@@ -376,12 +372,12 @@ main { display: block; padding-top: var(--header-h); }
 /* 01: promotion plan sheet */
 .v-plan { position: relative; display: grid; gap: 13px; max-width: 380px; margin: 0 auto 12px; }
 .v-plan .row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; font-size: 11.5px; color: var(--ginnezu); letter-spacing: .06em; }
-.v-plan .row i { display: block; height: 10px; background: linear-gradient(90deg, var(--koki), rgba(201, 23, 30, .2)); }
+.v-plan .row i { display: block; height: 10px; background: linear-gradient(90deg, var(--koki), rgba(201, 23, 30, .2)); } /* 一本だけ深緋、ほかは墨 */
 .v-plan .row:nth-child(2) i { width: 72%; margin-left: 18%; }
 .v-plan .row:nth-child(3) i { width: 56%; margin-left: 34%; background: linear-gradient(90deg, var(--shikkoku), rgba(13, 0, 21, .2)); }
-.v-plan .row:nth-child(4) i { width: 64%; margin-left: 8%; background: linear-gradient(90deg, var(--enji), rgba(185, 64, 71, .2)); }
+.v-plan .row:nth-child(4) i { width: 64%; margin-left: 8%; background: linear-gradient(90deg, var(--binro), rgba(67, 61, 60, .2)); }
 .v-plan .row:nth-child(5) i { width: 40%; margin-left: 52%; background: linear-gradient(90deg, var(--usuzumi), rgba(163, 163, 162, .2)); }
-.v-plan .row:first-child { font-family: var(--serif); font-weight: 600; letter-spacing: .2em; color: var(--red-text); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.v-plan .row:first-child { font-family: var(--serif); font-weight: 600; letter-spacing: .2em; color: var(--nibi); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .v-plan .row:first-child span:last-child { display: flex; justify-content: space-between; }
 
 /* 02: print collateral */
@@ -402,7 +398,7 @@ main { display: block; padding-top: var(--header-h); }
 .v-web .bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); }
 .v-web .bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--nibi); }
 .v-web .kv { height: 78px; margin: 12px; background: radial-gradient(120% 120% at 80% 20%, var(--binro), var(--shikkoku)); position: relative; overflow: hidden; }
-.v-web .kv::before { content: ""; position: absolute; right: 16px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--shojo), var(--ebi)); box-shadow: 0 0 18px rgba(226, 4, 27, .4); }
+.v-web .kv::before { content: ""; position: absolute; right: 16px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--shironeri), var(--ginnezu)); }
 .v-web .kv::after { content: ""; position: absolute; left: 12px; top: 20px; width: 46%; height: 7px; background: rgba(251, 250, 245, .85); box-shadow: 0 13px 0 rgba(251, 250, 245, .4); }
 .v-web .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 12px; }
 .v-web .cols i { height: 44px; border: 1px dashed var(--line); }
@@ -411,17 +407,17 @@ main { display: block; padding-top: var(--header-h); }
 
 /* 04: social feed */
 .v-sns { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 300px; margin: 0 auto 10px; }
-.v-sns i { aspect-ratio: 1; background: linear-gradient(135deg, var(--koki), var(--ebi)); }
+.v-sns i { aspect-ratio: 1; background: linear-gradient(160deg, var(--kurotsu), var(--shikkoku)); }
 .v-sns i:nth-child(2n) { background: linear-gradient(135deg, var(--shironeri), var(--ginnezu)); }
 .v-sns i:nth-child(3n) { background: linear-gradient(160deg, var(--kurotsu), var(--shikkoku)); }
-.v-sns i:nth-child(4) { background: linear-gradient(160deg, var(--enji), var(--binro)); }
+.v-sns i:nth-child(5) { background: linear-gradient(135deg, var(--koki), var(--ebi)); } /* 再生中の一枚だけ深緋 */
 .v-sns i:nth-child(5) { position: relative; }
 .v-sns i:nth-child(5)::after { content: ""; position: absolute; inset: 34%; clip-path: polygon(0 0, 100% 50%, 0 100%); background: rgba(255, 255, 252, .9); }
 
 /* flow */
 .flow { display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .flow li { position: relative; padding: 22px 22px 22px 74px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); counter-increment: step; overflow: hidden; isolation: isolate; }
-.flow li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 16px; font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--koki); line-height: 1; }
+.flow li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 16px; font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--shikkoku); line-height: 1; }
 .flow b { display: block; font-family: var(--mincho); font-size: 16.5px; font-weight: 600; letter-spacing: .06em; color: var(--head); }
 .flow span { display: block; margin-top: 4px; color: var(--text); font-size: 14px; line-height: 1.9; }
 
@@ -437,7 +433,7 @@ main { display: block; padding-top: var(--header-h); }
 .profile dd ol li::before { content: counter(biz) "."; position: absolute; left: 0; color: var(--red-text); font-family: var(--serif); font-weight: 600; }
 .placeholder { color: var(--usuzumi); font-size: 13.5px; }
 .origin { display: grid; gap: 30px; align-items: center; }
-.origin-mark { width: min(220px, 60%); margin: 0 auto; color: var(--koki); filter: drop-shadow(0 0 24px rgba(201, 23, 30, .35)); }
+.origin-mark { width: min(220px, 60%); margin: 0 auto; color: var(--shikkoku); }
 .origin p + p { margin-top: 1.2em; }
 
 /* ---------- contact page ---------- */
@@ -467,7 +463,7 @@ main { display: block; padding-top: var(--header-h); }
 .form-note { font-size: 13px; color: var(--usuzumi); line-height: 1.9; }
 .form-status { display: none; padding: 16px 18px; font-size: 14px; border: 1px solid var(--line); border-left: 3px solid var(--karakurenai); background: rgba(13, 0, 21, .035); color: var(--head); }
 .form-status.show { display: block; }
-.form-status.ok { border-left-color: var(--yamabukicha); }
+.form-status.ok { border-left-color: var(--shikkoku); }
 .contact-grid { display: grid; gap: 48px; }
 .side-box { position: relative; background: rgba(13, 0, 21, .035); padding: 28px 24px; border: 1px solid var(--line-soft); border-top: 1px solid var(--koki); }
 .side-box h2 { font-family: var(--mincho); font-size: 17px; font-weight: 600; letter-spacing: .1em; color: var(--head); margin-bottom: 12px; }
@@ -663,7 +659,7 @@ main { display: block; padding-top: var(--header-h); }
   transition: color .2s, background-color .2s;
 }
 .lang-switch a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: var(--line); }
-.lang-switch a[aria-current] { color: var(--kinari); background: var(--koki); }
+.lang-switch a[aria-current] { color: var(--kinari); background: var(--shikkoku); }
 .lang-switch a[aria-current]::before, .lang-switch a[aria-current] + a::before { display: none; }
 @media (hover: hover) { .lang-switch a:not([aria-current]):hover { color: var(--head); } }
 
