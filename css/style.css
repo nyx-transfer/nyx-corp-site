@@ -1,12 +1,12 @@
 /* =========================================================
    株式会社ニュクス / Nyx Co., Ltd. — corporate site
    テーマ「月蝕」: 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
-   配色「藤明かり」: 生成りの紙が地。ヒーローに紅藤の淡い光、お問い合わせの帯は卵色、footer は紫紺
+   配色「藤明かり」: 生成りの紙が地（お問い合わせの帯・footer も同じ白）。ヒーローに紅藤の淡い光、事業カードは触れると桜色
    色はすべて日本の伝統色（和色大辞典 colordic.org/w の値）
      黒 #2b2b2b / 漆黒 #0d0015 / 檳榔子染 #433d3c / 黒橡 #544a47 / 消炭色 #524e4d
      鈍色 #727171 / 薄墨色 #a3a3a2 / 銀鼠 #afafb0 / 生成り色 #fbfaf5 / 胡粉色 #fffffc / 白練 #f3f3f2
      深緋 #c9171e / 猩々緋 #e2041b / 臙脂 #b94047 / 銀朱 #c85554 / 韓紅 #e95464 / 葡萄色 #640125
-     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf / 卵色 #fcd575 / 紫紺 #460e44
+     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf
    Mobile-first. No build step. No external libraries.
    ========================================================= */
 
@@ -31,10 +31,8 @@
   --yamabuki: #f8b500;    /* 山吹色（夜の面で使う第二の差し色） */
   --zouge: #f8f4e6;       /* 象牙色 */
   --yamabukicha: #c89932; /* 山吹茶（淡い地の上の金） */
-  --sakura: #fef4f4;      /* 桜色（二番目の紙） */
+  --sakura: #fef4f4;      /* 桜色（ヒーローの下端・事業カードのホバー） */
   --benifuji: #cca6bf;    /* 紅藤（ヒーローの淡い光） */
-  --tamago: #fcd575;      /* 卵色（お問い合わせの帯） */
-  --shikon: #460e44;      /* 紫紺（footer） */
 
   /* 生成りの地の上では、淡すぎる灰と赤を一段濃くする */
   --text: var(--binro);
@@ -158,8 +156,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 /* ---------- section scaffolding ---------- */
 main { display: block; padding-top: var(--header-h); }
 .section { padding: 92px 0; position: relative; background: var(--kinari); border-top: 1px solid var(--line-soft); }
-/* 生成りの紙と桜色の紙を交互に。灰色の面は使わず、ヒーローから続く縦の細線で区切る */
-.section.alt, .service:nth-of-type(even) { background: var(--sakura); }
+/* どの面も生成りの紙。灰色の面は使わず、上辺の細線とヒーローから続く縦の細線で区切る */
 .section::before, .service::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px);
@@ -297,9 +294,9 @@ main { display: block; padding-top: var(--header-h); }
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   transition: background-color .5s var(--ease);
 }
-.biz-card::before { /* カーソルに追従する山吹の光 */
+.biz-card::before { /* 触れると桜色に染まる */
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--ease);
-  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(248, 181, 0, .12), transparent 62%);
+  background: var(--sakura);
 }
 .biz-card::after { /* 上辺の深緋の線 */
   content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--koki); transform: scaleX(.12); transform-origin: left; transition: transform .7s var(--ease-io);
@@ -322,10 +319,10 @@ main { display: block; padding-top: var(--header-h); }
 .news-list p { color: var(--head); }
 .news-list .tag { display: inline-block; margin-right: 12px; padding: 0 10px; font-size: 11px; letter-spacing: .12em; border: 1px solid var(--line); color: var(--ginnezu); vertical-align: 2px; }
 
-/* ---------- CTA band: 卵色の帯に浮かぶ山吹茶の輪と麻の葉 ---------- */
+/* ---------- CTA band: 白い紙に浮かぶ山吹茶の輪と麻の葉 ---------- */
 .cta-band {
   position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--shikkoku); isolation: isolate; --accent2: var(--yamabukicha);
-  background: radial-gradient(60% 90% at 50% 50%, rgba(252, 213, 117, .32), rgba(252, 213, 117, .2) 78%), var(--kinari);
+  background: var(--kinari);
   border-top: 1px solid var(--line-soft);
 }
 .cta-band::before { /* 皆既の輪 */
@@ -485,12 +482,12 @@ main { display: block; padding-top: var(--header-h); }
 .privacy ol { list-style: decimal; padding-left: 1.4em; margin-top: 10px; }
 
 /* ---------- footer ---------- */
-.site-footer { --line-soft: rgba(251, 250, 245, .12); background: var(--shikon); color: rgba(251, 250, 245, .8); padding: 60px 0 36px; border-top: 1px solid var(--line-soft); }
+.site-footer { background: var(--kinari); color: var(--binro); padding: 60px 0 36px; border-top: 1px solid var(--line-soft); }
 .footer-grid { display: grid; gap: 30px; }
-.footer-brand p { margin-top: 16px; font-size: 13.5px; color: rgba(251, 250, 245, .6); line-height: 1.9; }
+.footer-brand p { margin-top: 16px; font-size: 13.5px; color: var(--kurotsu); line-height: 1.9; }
 .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-.footer-nav a { font-size: 14px; color: rgba(251, 250, 245, .82); padding: 6px 0; }
-.copyright { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-soft); font-family: var(--serif); font-size: 13px; letter-spacing: .16em; color: rgba(251, 250, 245, .5); }
+.footer-nav a { font-size: 14px; color: var(--binro); padding: 6px 0; }
+.copyright { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-soft); font-family: var(--serif); font-size: 13px; letter-spacing: .16em; color: var(--nibi); }
 
 /* ---------- 404 ---------- */
 .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; }
@@ -576,7 +573,7 @@ main { display: block; padding-top: var(--header-h); }
   a.biz-card:hover::after, .js a.biz-card.reveal.in:hover::after { transform: scaleX(1); transition-delay: 0s; }
   .svc-index a:hover { color: var(--red-text); padding-left: 12px; }
   .global-nav a:hover, .breadcrumb a:hover { color: var(--red-text); }
-  .footer-nav a:hover { color: var(--kinari); }
+  .footer-nav a:hover { color: var(--red-text); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
