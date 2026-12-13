@@ -1,10 +1,12 @@
 /* =========================================================
    株式会社ニュクス / Nyx Co., Ltd. — corporate site
-   テーマ「月蝕」: 夜 × 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
+   テーマ「月蝕」: 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
+   配色「藤明かり」: 生成りの紙が地。ヒーローに紅藤の淡い光、お問い合わせの帯は卵色、footer は紫紺
    色はすべて日本の伝統色（和色大辞典 colordic.org/w の値）
      黒 #2b2b2b / 漆黒 #0d0015 / 檳榔子染 #433d3c / 黒橡 #544a47 / 消炭色 #524e4d
      鈍色 #727171 / 薄墨色 #a3a3a2 / 銀鼠 #afafb0 / 生成り色 #fbfaf5 / 胡粉色 #fffffc / 白練 #f3f3f2
      深緋 #c9171e / 猩々緋 #e2041b / 臙脂 #b94047 / 銀朱 #c85554 / 韓紅 #e95464 / 葡萄色 #640125
+     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf / 卵色 #fcd575 / 紫紺 #460e44
    Mobile-first. No build step. No external libraries.
    ========================================================= */
 
@@ -27,14 +29,21 @@
   --karakurenai: #e95464; /* 韓紅（暗い背景の小さな赤文字用） */
   --ebi: #640125;         /* 葡萄色 */
   --yamabuki: #f8b500;    /* 山吹色（夜の面で使う第二の差し色） */
-  --zouge: #f8f4e6;       /* 象牙色（紙の面） */
+  --zouge: #f8f4e6;       /* 象牙色 */
+  --yamabukicha: #c89932; /* 山吹茶（淡い地の上の金） */
+  --sakura: #fef4f4;      /* 桜色（二番目の紙） */
+  --benifuji: #cca6bf;    /* 紅藤（ヒーローの淡い光） */
+  --tamago: #fcd575;      /* 卵色（お問い合わせの帯） */
+  --shikon: #460e44;      /* 紫紺（footer） */
 
-  --text: var(--ginnezu);
-  --head: var(--kinari);
-  --red-text: var(--karakurenai);
-  --accent2: var(--yamabuki); /* 紙の面では深緋に戻す */
-  --line: rgba(251, 250, 245, .14);
-  --line-soft: rgba(251, 250, 245, .08);
+  /* 生成りの地の上では、淡すぎる灰と赤を一段濃くする */
+  --text: var(--binro);
+  --head: var(--shikkoku);
+  --red-text: var(--koki);
+  --accent2: var(--koki); /* ヒーローとお問い合わせの帯では山吹茶 */
+  --karakurenai: var(--koki); --usuzumi: var(--nibi); --ginnezu: var(--kurotsu);
+  --line: rgba(13, 0, 21, .16);
+  --line-soft: rgba(13, 0, 21, .08);
 
   --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.57' viewBox='0 0 24 41.57'%3E%3Cpath d='M-36.00 -20.78L-12.00 -20.78M-24.00 -13.86L-36.00 -20.78M-12.00 -20.78L-24.00 0.00M-24.00 -13.86L-12.00 -20.78M-24.00 0.00L-36.00 -20.78M-24.00 -13.86L-24.00 0.00M-24.00 0.00L-12.00 -20.78M-12.00 -6.93L-24.00 0.00M-12.00 -20.78L0.00 0.00M-12.00 -6.93L-12.00 -20.78M0.00 0.00L-24.00 0.00M-12.00 -6.93L0.00 0.00M-12.00 -20.78L12.00 -20.78M0.00 -13.86L-12.00 -20.78M12.00 -20.78L0.00 0.00M0.00 -13.86L12.00 -20.78M0.00 0.00L-12.00 -20.78M0.00 -13.86L0.00 0.00M0.00 0.00L12.00 -20.78M12.00 -6.93L0.00 0.00M12.00 -20.78L24.00 0.00M12.00 -6.93L12.00 -20.78M24.00 0.00L0.00 0.00M12.00 -6.93L24.00 0.00M12.00 -20.78L36.00 -20.78M24.00 -13.86L12.00 -20.78M36.00 -20.78L24.00 0.00M24.00 -13.86L36.00 -20.78M24.00 0.00L12.00 -20.78M24.00 -13.86L24.00 0.00M24.00 0.00L36.00 -20.78M36.00 -6.93L24.00 0.00M36.00 -20.78L48.00 0.00M36.00 -6.93L36.00 -20.78M48.00 0.00L24.00 0.00M36.00 -6.93L48.00 0.00M36.00 -20.78L60.00 -20.78M48.00 -13.86L36.00 -20.78M60.00 -20.78L48.00 0.00M48.00 -13.86L60.00 -20.78M48.00 0.00L36.00 -20.78M48.00 -13.86L48.00 0.00M48.00 0.00L60.00 -20.78M60.00 -6.93L48.00 0.00M60.00 -20.78L72.00 0.00M60.00 -6.93L60.00 -20.78M72.00 0.00L48.00 0.00M60.00 -6.93L72.00 0.00M60.00 -20.78L84.00 -20.78M72.00 -13.86L60.00 -20.78M84.00 -20.78L72.00 0.00M72.00 -13.86L84.00 -20.78M72.00 0.00L60.00 -20.78M72.00 -13.86L72.00 0.00M72.00 0.00L84.00 -20.78M84.00 -6.93L72.00 0.00M84.00 -20.78L96.00 0.00M84.00 -6.93L84.00 -20.78M96.00 0.00L72.00 0.00M84.00 -6.93L96.00 0.00M-48.00 0.00L-24.00 0.00M-36.00 6.93L-48.00 0.00M-24.00 0.00L-36.00 20.78M-36.00 6.93L-24.00 0.00M-36.00 20.78L-48.00 0.00M-36.00 6.93L-36.00 20.78M-36.00 20.78L-24.00 0.00M-24.00 13.86L-36.00 20.78M-24.00 0.00L-12.00 20.78M-24.00 13.86L-24.00 0.00M-12.00 20.78L-36.00 20.78M-24.00 13.86L-12.00 20.78M-24.00 0.00L0.00 0.00M-12.00 6.93L-24.00 0.00M0.00 0.00L-12.00 20.78M-12.00 6.93L0.00 0.00M-12.00 20.78L-24.00 0.00M-12.00 6.93L-12.00 20.78M-12.00 20.78L0.00 0.00M0.00 13.86L-12.00 20.78M0.00 0.00L12.00 20.78M0.00 13.86L0.00 0.00M12.00 20.78L-12.00 20.78M0.00 13.86L12.00 20.78M0.00 0.00L24.00 0.00M12.00 6.93L0.00 0.00M24.00 0.00L12.00 20.78M12.00 6.93L24.00 0.00M12.00 20.78L0.00 0.00M12.00 6.93L12.00 20.78M12.00 20.78L24.00 0.00M24.00 13.86L12.00 20.78M24.00 0.00L36.00 20.78M24.00 13.86L24.00 0.00M36.00 20.78L12.00 20.78M24.00 13.86L36.00 20.78M24.00 0.00L48.00 0.00M36.00 6.93L24.00 0.00M48.00 0.00L36.00 20.78M36.00 6.93L48.00 0.00M36.00 20.78L24.00 0.00M36.00 6.93L36.00 20.78M36.00 20.78L48.00 0.00M48.00 13.86L36.00 20.78M48.00 0.00L60.00 20.78M48.00 13.86L48.00 0.00M60.00 20.78L36.00 20.78M48.00 13.86L60.00 20.78M48.00 0.00L72.00 0.00M60.00 6.93L48.00 0.00M72.00 0.00L60.00 20.78M60.00 6.93L72.00 0.00M60.00 20.78L48.00 0.00M60.00 6.93L60.00 20.78M60.00 20.78L72.00 0.00M72.00 13.86L60.00 20.78M72.00 0.00L84.00 20.78M72.00 13.86L72.00 0.00M84.00 20.78L60.00 20.78M72.00 13.86L84.00 20.78M-36.00 20.78L-12.00 20.78M-24.00 27.71L-36.00 20.78M-12.00 20.78L-24.00 41.57M-24.00 27.71L-12.00 20.78M-24.00 41.57L-36.00 20.78M-24.00 27.71L-24.00 41.57M-24.00 41.57L-12.00 20.78M-12.00 34.64L-24.00 41.57M-12.00 20.78L0.00 41.57M-12.00 34.64L-12.00 20.78M0.00 41.57L-24.00 41.57M-12.00 34.64L0.00 41.57M-12.00 20.78L12.00 20.78M0.00 27.71L-12.00 20.78M12.00 20.78L0.00 41.57M0.00 27.71L12.00 20.78M0.00 41.57L-12.00 20.78M0.00 27.71L0.00 41.57M0.00 41.57L12.00 20.78M12.00 34.64L0.00 41.57M12.00 20.78L24.00 41.57M12.00 34.64L12.00 20.78M24.00 41.57L0.00 41.57M12.00 34.64L24.00 41.57M12.00 20.78L36.00 20.78M24.00 27.71L12.00 20.78M36.00 20.78L24.00 41.57M24.00 27.71L36.00 20.78M24.00 41.57L12.00 20.78M24.00 27.71L24.00 41.57M24.00 41.57L36.00 20.78M36.00 34.64L24.00 41.57M36.00 20.78L48.00 41.57M36.00 34.64L36.00 20.78M48.00 41.57L24.00 41.57M36.00 34.64L48.00 41.57M36.00 20.78L60.00 20.78M48.00 27.71L36.00 20.78M60.00 20.78L48.00 41.57M48.00 27.71L60.00 20.78M48.00 41.57L36.00 20.78M48.00 27.71L48.00 41.57M48.00 41.57L60.00 20.78M60.00 34.64L48.00 41.57M60.00 20.78L72.00 41.57M60.00 34.64L60.00 20.78M72.00 41.57L48.00 41.57M60.00 34.64L72.00 41.57M60.00 20.78L84.00 20.78M72.00 27.71L60.00 20.78M84.00 20.78L72.00 41.57M72.00 27.71L84.00 20.78M72.00 41.57L60.00 20.78M72.00 27.71L72.00 41.57M72.00 41.57L84.00 20.78M84.00 34.64L72.00 41.57M84.00 20.78L96.00 41.57M84.00 34.64L84.00 20.78M96.00 41.57L72.00 41.57M84.00 34.64L96.00 41.57M-48.00 41.57L-24.00 41.57M-36.00 48.50L-48.00 41.57M-24.00 41.57L-36.00 62.35M-36.00 48.50L-24.00 41.57M-36.00 62.35L-48.00 41.57M-36.00 48.50L-36.00 62.35M-36.00 62.35L-24.00 41.57M-24.00 55.43L-36.00 62.35M-24.00 41.57L-12.00 62.35M-24.00 55.43L-24.00 41.57M-12.00 62.35L-36.00 62.35M-24.00 55.43L-12.00 62.35M-24.00 41.57L0.00 41.57M-12.00 48.50L-24.00 41.57M0.00 41.57L-12.00 62.35M-12.00 48.50L0.00 41.57M-12.00 62.35L-24.00 41.57M-12.00 48.50L-12.00 62.35M-12.00 62.35L0.00 41.57M0.00 55.43L-12.00 62.35M0.00 41.57L12.00 62.35M0.00 55.43L0.00 41.57M12.00 62.35L-12.00 62.35M0.00 55.43L12.00 62.35M0.00 41.57L24.00 41.57M12.00 48.50L0.00 41.57M24.00 41.57L12.00 62.35M12.00 48.50L24.00 41.57M12.00 62.35L0.00 41.57M12.00 48.50L12.00 62.35M12.00 62.35L24.00 41.57M24.00 55.43L12.00 62.35M24.00 41.57L36.00 62.35M24.00 55.43L24.00 41.57M36.00 62.35L12.00 62.35M24.00 55.43L36.00 62.35M24.00 41.57L48.00 41.57M36.00 48.50L24.00 41.57M48.00 41.57L36.00 62.35M36.00 48.50L48.00 41.57M36.00 62.35L24.00 41.57M36.00 48.50L36.00 62.35M36.00 62.35L48.00 41.57M48.00 55.43L36.00 62.35M48.00 41.57L60.00 62.35M48.00 55.43L48.00 41.57M60.00 62.35L36.00 62.35M48.00 55.43L60.00 62.35M48.00 41.57L72.00 41.57M60.00 48.50L48.00 41.57M72.00 41.57L60.00 62.35M60.00 48.50L72.00 41.57M60.00 62.35L48.00 41.57M60.00 48.50L60.00 62.35M60.00 62.35L72.00 41.57M72.00 55.43L60.00 62.35M72.00 41.57L84.00 62.35M72.00 55.43L72.00 41.57M84.00 62.35L60.00 62.35M72.00 55.43L84.00 62.35' fill='none' stroke='%23c85554' stroke-width='.6'/%3E%3C/svg%3E");
 
@@ -46,12 +55,12 @@
   --header-h: 64px;
   --r: 6px;      /* 角丸（ボタン・入力欄・パネル） */
   --r-sm: 4px;   /* 小さなラベル */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--shikkoku); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--kinari); }
 body {
   position: relative;
   font-family: var(--sans);
@@ -59,13 +68,13 @@ body {
   line-height: 2;
   letter-spacing: .04em;
   color: var(--text);
-  background: var(--shikkoku);
+  background: var(--kinari);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "palt" 1;
 }
-/* 夜の粒子（SVGノイズ、ごく薄く） */
+/* 紙の粒子（SVGノイズ、ごく薄く） */
 body::before {
-  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .035; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img, svg { display: block; max-width: 100%; }
@@ -85,14 +94,14 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
   background: transparent; border-bottom: 1px solid transparent;
   transition: background-color .45s var(--ease), border-color .45s var(--ease), -webkit-backdrop-filter .45s, backdrop-filter .45s;
 }
-/* ページ最上部では夜空に溶け、スクロールすると漆黒のすりガラスになる（main.js が .scrolled を付ける） */
+/* ページ最上部ではヒーローに溶け、スクロールすると生成りのすりガラスになる（main.js が .scrolled を付ける） */
 .scrolled .site-header, .nav-open .site-header {
-  background: rgba(13, 0, 21, .88); border-bottom-color: var(--line-soft);
+  background: rgba(251, 250, 245, .92); border-bottom-color: var(--line-soft);
   -webkit-backdrop-filter: saturate(120%) blur(14px); backdrop-filter: saturate(120%) blur(14px);
 }
-.nav-open .site-header { background: rgba(13, 0, 21, .96); }
-@media (scripting: none) { .site-header { background: rgba(13, 0, 21, .85); border-bottom-color: var(--line-soft); } }
-/* ヒーローがある頁はヘッダーの下まで夜空を広げる */
+.nav-open .site-header { background: rgba(251, 250, 245, .97); }
+@media (scripting: none) { .site-header { background: rgba(251, 250, 245, .92); border-bottom-color: var(--line-soft); } }
+/* ヒーローがある頁はヘッダーの下までヒーローの色を広げる */
 main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top: 0; }
 .site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; flex: none; line-height: 1; }
@@ -116,7 +125,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 
 .global-nav {
   position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49;
-  background: var(--shikkoku); border-top: 1px solid var(--line-soft);
+  background: var(--kinari); border-top: 1px solid var(--line-soft);
   min-height: calc(100svh - var(--header-h)); overflow-y: auto;
   padding: 12px 22px 26px;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
@@ -140,7 +149,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ebi); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .btn .arrow { width: 16px; height: 16px; transition: transform .3s var(--ease); }
-.btn-ghost { background: transparent; color: var(--accent2); border-color: rgba(248, 181, 0, .55); }
+.btn-ghost { background: transparent; color: var(--head); border-color: rgba(200, 153, 50, .7); }
 .btn-ghost::before { background: var(--koki); }
 .text-link { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-size: 14px; font-weight: 500; letter-spacing: .1em; padding-bottom: 5px; }
 .text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--koki); transform-origin: left; transition: transform .45s var(--ease); }
@@ -148,22 +157,12 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 
 /* ---------- section scaffolding ---------- */
 main { display: block; padding-top: var(--header-h); }
-.section { padding: 92px 0; position: relative; background: var(--shikkoku); border-top: 1px solid var(--line-soft); }
-/* 全夜: 灰色の面を使わず、漆黒の上に淡い深緋と葡萄色の光、ヒーローから続く縦の線で区切る */
-.section:not(.alt), .service:nth-of-type(odd) {
-  background:
-    radial-gradient(70% 55% at 0% 0%, rgba(201, 23, 30, .12), transparent 70%),
-    radial-gradient(50% 40% at 100% 100%, rgba(100, 1, 37, .2), transparent 70%),
-    var(--shikkoku);
-}
-.service:nth-of-type(even) {
-  background:
-    radial-gradient(60% 50% at 100% 0%, rgba(100, 1, 37, .22), transparent 70%),
-    var(--shikkoku);
-}
+.section { padding: 92px 0; position: relative; background: var(--kinari); border-top: 1px solid var(--line-soft); }
+/* 生成りの紙と桜色の紙を交互に。灰色の面は使わず、ヒーローから続く縦の細線で区切る */
+.section.alt, .service:nth-of-type(even) { background: var(--sakura); }
 .section::before, .service::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(251, 250, 245, .035) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px);
   background-size: calc(100% / 4) 100%;
 }
 .section > .wrap, .service > .wrap { z-index: 1; }
@@ -182,22 +181,23 @@ main { display: block; padding-top: var(--header-h); }
 /* 細い縦グリッド（ヒーロー・ページヒーロー共通） */
 .hero-art::before, .page-hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(251, 250, 245, .05) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px);
   background-size: calc(100% / 4) 100%;
 }
 
-/* page hero (sub pages): 夜空に小さな月蝕と麻の葉 */
+/* page hero (sub pages): 紅藤の淡い光に小さな月蝕 */
 .page-hero {
-  position: relative; padding: calc(var(--header-h) + 76px) 0 96px; overflow: hidden;
-  background: radial-gradient(80% 120% at 85% 10%, var(--kuro), var(--shikkoku) 70%);
+  position: relative; padding: calc(var(--header-h) + 76px) 0 96px; overflow: hidden; --accent2: var(--yamabukicha);
+  background: radial-gradient(70% 75% at 74% 38%, rgba(204, 166, 191, .38), transparent 72%), linear-gradient(180deg, var(--gofun), var(--sakura));
   border-bottom: 1px solid var(--line-soft);
 }
 .page-hero::after {
   content: ""; position: absolute; right: max(-90px, calc(50% - 660px)); top: calc(var(--header-h) + 30px); width: 260px; height: 260px; border-radius: 50%; pointer-events: none;
   background:
-    radial-gradient(circle at 68% 40%, rgba(13, 0, 21, .78) 0 49.5%, transparent 50%),
+    radial-gradient(circle at 68% 40%, rgba(251, 250, 245, .94) 0 49.5%, transparent 50%),
     radial-gradient(circle at 38% 34%, var(--shojo), var(--koki) 46%, var(--ebi) 100%);
-  box-shadow: 0 0 90px 10px rgba(201, 23, 30, .22), 0 0 0 26px rgba(251, 250, 245, .02), 0 0 0 27px rgba(251, 250, 245, .1);
+  box-shadow: 0 0 70px 6px rgba(201, 23, 30, .12);
+  outline: 1px solid rgba(200, 153, 50, .5); outline-offset: 26px; /* 山吹茶の細い輪 */
 }
 .page-hero .wrap { z-index: 1; }
 .page-hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(32px, 8vw, 54px); font-weight: 600; letter-spacing: .14em; line-height: 1.4; color: var(--head); }
@@ -208,10 +208,10 @@ main { display: block; padding-top: var(--header-h); }
 
 /* ---------- top: hero（月蝕） ---------- */
 .hero {
-  position: relative; overflow: hidden; color: var(--kinari);
+  position: relative; overflow: hidden; color: var(--shikkoku); --accent2: var(--yamabukicha);
   min-height: 100svh;
   padding: calc(var(--header-h) + min(84vw, 470px)) 0 176px; /* 下にSCROLLの合図を置く余白 */
-  background: radial-gradient(110% 80% at 72% 30%, var(--kuro) 0%, var(--shikkoku) 78%);
+  background: radial-gradient(70% 75% at 74% 38%, rgba(204, 166, 191, .38), transparent 72%), linear-gradient(180deg, var(--gofun), var(--sakura));
 }
 .hero-art { position: absolute; inset: 0; pointer-events: none; }
 .eclipse {
@@ -223,10 +223,10 @@ main { display: block; padding-top: var(--header-h); }
   position: absolute; left: 50%; bottom: 30px; z-index: 2; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 14px;
   font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .42em; text-indent: .42em; line-height: 1;
-  color: rgba(251, 250, 245, .6);
+  color: rgba(13, 0, 21, .5);
   opacity: var(--cue-o, 1); /* 光が線の下まで届いてから消える（main.js） */
 }
-.hero-cue i { position: relative; display: block; width: 1px; height: 72px; background: rgba(251, 250, 245, .16); }
+.hero-cue i { position: relative; display: block; width: 1px; height: 72px; background: rgba(13, 0, 21, .16); }
 .hero-cue i::before { /* 光が通ったあとに残る淡い軌跡 */
   content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--cue, 0) * 54px + 9px);
   background: linear-gradient(180deg, rgba(201, 23, 30, 0), rgba(201, 23, 30, .75));
@@ -245,39 +245,39 @@ main { display: block; padding-top: var(--header-h); }
 }
 .hero .wrap { position: relative; z-index: 2; }
 .hero-en { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .44em; color: var(--accent2); }
-.hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(31px, 8.4vw, 60px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--kinari); }
+.hero h1 { margin-top: 18px; font-family: var(--mincho); font-size: clamp(31px, 8.4vw, 60px); font-weight: 600; line-height: 1.55; letter-spacing: .08em; color: var(--shikkoku); }
 .hero h1 .ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .hero h1 .ln > span { display: inline-block; }
-.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--yamabuki); text-shadow: 0 0 30px rgba(248, 181, 0, .28); } /* 輪転する言葉は山吹色 */
+.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--yamabukicha); } /* 輪転する言葉は山吹茶 */
 .hero h1 em::after { /* 言葉の下に灯る線 */
   content: ""; position: absolute; left: 0; right: .1em; bottom: .02em; height: 2px;
-  background: linear-gradient(90deg, var(--yamabuki), rgba(248, 181, 0, 0)); box-shadow: 0 0 10px rgba(248, 181, 0, .5);
+  background: linear-gradient(90deg, var(--yamabukicha), rgba(200, 153, 50, 0));
 }
 /* 見出しの言葉が媒体名に切り替わる（main.js）: 上へ抜けて、下から入る */
 .hero h1 em.rot-out { animation: rotout .4s cubic-bezier(.6, 0, .4, 1) forwards; }
 .hero h1 em.rot-in { animation: rotin .5s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes rotout { to { transform: translateY(-110%); opacity: 0; } }
 @keyframes rotin { from { transform: translateY(110%); opacity: 0; } }
-.hero-media { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .3em; color: rgba(251, 250, 245, .32); }
+.hero-media { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .3em; color: rgba(13, 0, 21, .32); }
 .hero-media span { transition: color .4s; }
-.hero-media .on { color: var(--yamabuki); text-shadow: 0 0 12px rgba(248, 181, 0, .45); }
+.hero-media .on { color: var(--yamabukicha); }
 /* 月蝕を広告の主視覚に見立てるトンボ（SVG内） */
 .eclipse .kv { transform-box: view-box; transform-origin: 400px 420px; transform: translate(-70px, -34px) scale(.74); }
 /* 媒体名が流れる帯 */
-.mq { position: relative; overflow: hidden; padding: 30px 0 26px; border-top: 1px solid rgba(251, 250, 245, .08); }
-.mq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 30% 50%, rgba(201, 23, 30, .14), transparent 70%); }
+.mq { position: relative; overflow: hidden; padding: 30px 0 26px; background: var(--zouge); border-top: 1px solid var(--line-soft); }
+.mq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 30% 50%, rgba(248, 181, 0, .12), transparent 70%); }
 .mq-row { overflow: hidden; }
 .mq-track { display: flex; align-items: center; width: max-content; white-space: nowrap; animation: mq 48s linear infinite; }
-.mq-big span { padding: 0 .32em; font-family: var(--serif); font-size: clamp(46px, 8.4vw, 112px); font-weight: 600; line-height: 1.05; letter-spacing: .03em; color: var(--kinari); }
-.mq-big span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px rgba(251, 250, 245, .45); }
-.mq-big i { flex: none; width: clamp(10px, 1.8vw, 24px); height: clamp(10px, 1.8vw, 24px); border-radius: 50%; background: var(--koki); box-shadow: 0 0 18px rgba(226, 4, 27, .7); }
+.mq-big span { padding: 0 .32em; font-family: var(--serif); font-size: clamp(46px, 8.4vw, 112px); font-weight: 600; line-height: 1.05; letter-spacing: .03em; color: var(--shikkoku); }
+.mq-big span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px rgba(13, 0, 21, .45); }
+.mq-big i { flex: none; width: clamp(10px, 1.8vw, 24px); height: clamp(10px, 1.8vw, 24px); border-radius: 50%; background: var(--koki); }
 .mq-small { margin-top: 16px; }
 .mq-small .mq-track { animation-duration: 60s; animation-direction: reverse; }
-.mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(251, 250, 245, .5); }
-.mq-small span:nth-child(even) { color: var(--yamabuki); }
-.mq-big i:nth-of-type(even) { background: var(--yamabuki); box-shadow: 0 0 18px rgba(248, 181, 0, .6); }
+.mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(13, 0, 21, .5); }
+.mq-small span:nth-child(even) { color: var(--yamabukicha); }
+.mq-big i:nth-of-type(even) { background: var(--yamabukicha); }
 @keyframes mq { to { transform: translateX(-50%); } }
-.hero-lead { margin-top: 24px; max-width: 34em; color: rgba(251, 250, 245, .78); font-size: 15px; }
+.hero-lead { margin-top: 24px; max-width: 34em; color: var(--binro); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
 
 /* ---------- about ---------- */
@@ -297,9 +297,9 @@ main { display: block; padding-top: var(--header-h); }
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   transition: background-color .5s var(--ease);
 }
-.biz-card::before { /* カーソルに追従する赤い光 */
+.biz-card::before { /* カーソルに追従する山吹の光 */
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--ease);
-  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(201, 23, 30, .2), transparent 62%);
+  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(248, 181, 0, .12), transparent 62%);
 }
 .biz-card::after { /* 上辺の深緋の線 */
   content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--koki); transform: scaleX(.12); transform-origin: left; transition: transform .7s var(--ease-io);
@@ -307,13 +307,13 @@ main { display: block; padding-top: var(--header-h); }
 .biz-card .num { font-family: var(--serif); font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: .02em; color: var(--koki); order: -2; }
 .biz-card h3 { font-family: var(--mincho); font-size: 19px; font-weight: 600; letter-spacing: .06em; line-height: 1.6; color: var(--head); margin-top: 8px; }
 .biz-card p { font-size: 14.5px; color: var(--text); line-height: 1.95; }
-.biz-card .ico { position: absolute; right: 24px; top: 34px; width: 38px; height: 38px; color: rgba(251, 250, 245, .5); }
+.biz-card .ico { position: absolute; right: 24px; top: 34px; width: 38px; height: 38px; color: rgba(13, 0, 21, .45); }
 .biz-card .more { align-self: flex-start; margin-top: auto; padding-top: 14px; }
 .biz-card.sub { padding-top: 30px; background: transparent; }
 .biz-card.sub::after { display: none; }
 .biz-card.sub .num { font-size: 40px; color: transparent; -webkit-text-stroke: 1px var(--nibi); }
 .biz-card.sub h3 { font-size: 17px; }
-.badge { align-self: flex-start; display: inline-block; padding: 1px 12px; font-size: 11.5px; letter-spacing: .16em; color: var(--red-text); border: 1px solid rgba(233, 84, 100, .45); border-radius: var(--r-sm); order: -1; }
+.badge { align-self: flex-start; display: inline-block; padding: 1px 12px; font-size: 11.5px; letter-spacing: .16em; color: var(--red-text); border: 1px solid rgba(201, 23, 30, .45); border-radius: var(--r-sm); order: -1; }
 
 /* ---------- news ---------- */
 .news-list { border-top: 1px solid var(--line); }
@@ -322,50 +322,33 @@ main { display: block; padding-top: var(--header-h); }
 .news-list p { color: var(--head); }
 .news-list .tag { display: inline-block; margin-right: 12px; padding: 0 10px; font-size: 11px; letter-spacing: .12em; border: 1px solid var(--line); color: var(--ginnezu); vertical-align: 2px; }
 
-/* ---------- CTA band: 夜に浮かぶ山吹色の輪と麻の葉 ---------- */
+/* ---------- CTA band: 卵色の帯に浮かぶ山吹茶の輪と麻の葉 ---------- */
 .cta-band {
-  position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--kinari); isolation: isolate;
-  background: radial-gradient(60% 90% at 50% 50%, rgba(100, 1, 37, .3), var(--shikkoku) 75%);
+  position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--shikkoku); isolation: isolate; --accent2: var(--yamabukicha);
+  background: radial-gradient(60% 90% at 50% 50%, rgba(252, 213, 117, .32), rgba(252, 213, 117, .2) 78%), var(--kinari);
   border-top: 1px solid var(--line-soft);
 }
 .cta-band::before { /* 皆既の輪 */
   content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(560px, 120vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--shikkoku) 0 58%, transparent 59%);
-  box-shadow: 0 0 0 1px rgba(248, 181, 0, .5), 0 0 60px 6px rgba(248, 181, 0, .16), inset 0 0 50px rgba(248, 181, 0, .2);
+  background: radial-gradient(circle, var(--kinari) 0 58%, transparent 59%);
+  box-shadow: 0 0 0 1px rgba(200, 153, 50, .75), 0 0 60px 6px rgba(248, 181, 0, .14), inset 0 0 50px rgba(248, 181, 0, .12);
 }
 .cta-band::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .18; background-image: var(--asanoha); background-size: 24px auto;
+  content: ""; position: absolute; inset: 0; z-index: -2; opacity: .07; background-image: var(--asanoha); background-size: 24px auto;
   -webkit-mask-image: radial-gradient(50% 70% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(50% 70% at 50% 50%, #000, transparent 75%);
 }
 .cta-band .eyebrow { color: var(--accent2); }
 .cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
-.cta-band h2 { font-family: var(--mincho); font-size: clamp(23px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--kinari); }
-.cta-band p { margin: 18px auto 34px; max-width: 34em; color: rgba(251, 250, 245, .78); }
+.cta-band h2 { font-family: var(--mincho); font-size: clamp(23px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--shikkoku); }
+.cta-band p { margin: 18px auto 34px; max-width: 34em; color: var(--binro); }
 
-/* ---------- 紙の面: 夜の中に印刷物のページを挟む（トップ About/事業一覧、事業内容の02・04・流れ、会社概要、お問い合わせ） ---------- */
-.section.paper, .service.paper {
-  --text: var(--binro); --head: var(--shikkoku); --red-text: var(--koki); --accent2: var(--koki);
-  --karakurenai: var(--koki); --usuzumi: var(--nibi); --ginnezu: var(--kurotsu); /* 紙の上で淡すぎる色を一段濃く */
-  --line: rgba(13, 0, 21, .16); --line-soft: rgba(13, 0, 21, .08);
-  color: var(--text); color-scheme: light; background: var(--kinari);
-}
-.section.paper.alt { background: var(--zouge); }
-.section.paper::before, .service.paper::before { background-image: linear-gradient(90deg, rgba(13, 0, 21, .05) 1px, transparent 1px); }
-.paper .biz-card .ico { color: rgba(13, 0, 21, .45); }
-.paper .biz-card::before { background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(201, 23, 30, .1), transparent 62%); }
-.paper .badge { border-color: rgba(201, 23, 30, .45); }
-.paper .visual, .paper .side-box, .paper .form-status { background: rgba(13, 0, 21, .035); }
-.paper .profile { border-top-color: rgba(13, 0, 21, .5); }
-.paper .field input[type="text"], .paper .field input[type="email"], .paper .field input[type="tel"], .paper .field select, .paper .field textarea { background-color: var(--gofun); }
-.paper .field select option { background: var(--gofun); color: var(--shikkoku); }
-.paper .flow li::before { color: var(--koki); }
 
 /* ---------- services page ---------- */
 .svc-index { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
 .svc-index a { display: flex; align-items: center; gap: 16px; padding: 15px 4px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; color: var(--head); transition: color .3s, padding .3s var(--ease); }
 .svc-index a span { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--red-text); letter-spacing: .14em; }
 
-.service { position: relative; padding: 92px 0; overflow: hidden; background: var(--shikkoku); border-top: 1px solid var(--line-soft); }
+.service { position: relative; padding: 92px 0; overflow: hidden; background: var(--kinari); border-top: 1px solid var(--line-soft); }
 /* 大きな番号は常に右側。見出しが番号に掛からないよう、番号の幅（約0.86em）＋16px を右に空ける */
 .service-head { --num: clamp(110px, 30vw, 220px); position: relative; display: grid; gap: 8px; padding-top: 34px; padding-right: calc(var(--num) * .86 + 16px); }
 .service-head .num {
@@ -389,7 +372,7 @@ main { display: block; padding-top: var(--header-h); }
 /* CSS-only illustration panels (no photos) */
 .visual {
   position: relative; padding: 30px 26px 44px; min-height: 260px; overflow: hidden;
-  background: rgba(251, 250, 245, .035); border: 1px solid var(--line);
+  background: rgba(13, 0, 21, .035); border: 1px solid var(--line);
 }
 .visual::before { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(201, 23, 30, .35); pointer-events: none; }
 .visual figcaption { position: absolute; left: 20px; bottom: 14px; font-size: 11.5px; letter-spacing: .12em; color: var(--usuzumi); }
@@ -399,7 +382,7 @@ main { display: block; padding-top: var(--header-h); }
 .v-plan .row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; font-size: 11.5px; color: var(--ginnezu); letter-spacing: .06em; }
 .v-plan .row i { display: block; height: 10px; background: linear-gradient(90deg, var(--koki), rgba(201, 23, 30, .2)); }
 .v-plan .row:nth-child(2) i { width: 72%; margin-left: 18%; }
-.v-plan .row:nth-child(3) i { width: 56%; margin-left: 34%; background: linear-gradient(90deg, var(--kinari), rgba(251, 250, 245, .2)); }
+.v-plan .row:nth-child(3) i { width: 56%; margin-left: 34%; background: linear-gradient(90deg, var(--shikkoku), rgba(13, 0, 21, .2)); }
 .v-plan .row:nth-child(4) i { width: 64%; margin-left: 8%; background: linear-gradient(90deg, var(--enji), rgba(185, 64, 71, .2)); }
 .v-plan .row:nth-child(5) i { width: 40%; margin-left: 52%; background: linear-gradient(90deg, var(--usuzumi), rgba(163, 163, 162, .2)); }
 .v-plan .row:first-child { font-family: var(--serif); font-weight: 600; letter-spacing: .2em; color: var(--red-text); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
@@ -449,7 +432,7 @@ main { display: block; padding-top: var(--header-h); }
 .other-biz { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 
 /* ---------- company page ---------- */
-.profile { border-top: 1px solid rgba(251, 250, 245, .4); }
+.profile { border-top: 1px solid rgba(13, 0, 21, .5); }
 .profile div { display: grid; gap: 4px; padding: 22px 2px; border-bottom: 1px solid var(--line-soft); }
 .profile dt { font-family: var(--mincho); font-size: 14px; font-weight: 600; letter-spacing: .16em; color: var(--red-text); }
 .profile dd { color: var(--head); }
@@ -469,7 +452,7 @@ main { display: block; padding-top: var(--header-h); }
 .opt { border: 1px solid var(--line); color: var(--usuzumi); }
 .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
   width: 100%; min-height: 54px; padding: 13px 16px; font-size: 16px;
-  background: rgba(251, 250, 245, .04); border: 1px solid var(--line); border-radius: var(--r); color: var(--head);
+  background: var(--gofun); border: 1px solid var(--line); border-radius: var(--r); color: var(--head);
   transition: border-color .25s, box-shadow .25s;
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--nibi); }
@@ -477,7 +460,7 @@ main { display: block; padding-top: var(--header-h); }
 .field select { appearance: none; -webkit-appearance: none; padding-right: 44px;
   background-image: linear-gradient(45deg, transparent 50%, var(--karakurenai) 50%), linear-gradient(135deg, var(--karakurenai) 50%, transparent 50%);
   background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-.field select option { background: var(--kuro); color: var(--kinari); }
+.field select option { background: var(--gofun); color: var(--shikkoku); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--koki); box-shadow: 0 0 0 3px rgba(201, 23, 30, .22); }
 .field .hint { margin-top: 6px; font-size: 12.5px; color: var(--usuzumi); }
 .field .error { display: none; margin-top: 6px; font-size: 12.5px; color: var(--karakurenai); }
@@ -486,11 +469,11 @@ main { display: block; padding-top: var(--header-h); }
 .agree { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; cursor: pointer; color: var(--head); }
 .agree input { width: 20px; height: 20px; margin-top: 5px; accent-color: var(--koki); flex: none; }
 .form-note { font-size: 13px; color: var(--usuzumi); line-height: 1.9; }
-.form-status { display: none; padding: 16px 18px; font-size: 14px; border: 1px solid var(--line); border-left: 3px solid var(--karakurenai); background: rgba(251, 250, 245, .04); color: var(--head); }
+.form-status { display: none; padding: 16px 18px; font-size: 14px; border: 1px solid var(--line); border-left: 3px solid var(--karakurenai); background: rgba(13, 0, 21, .035); color: var(--head); }
 .form-status.show { display: block; }
-.form-status.ok { border-left-color: var(--kinari); }
+.form-status.ok { border-left-color: var(--yamabukicha); }
 .contact-grid { display: grid; gap: 48px; }
-.side-box { position: relative; background: rgba(251, 250, 245, .035); padding: 28px 24px; border: 1px solid var(--line-soft); border-top: 1px solid var(--koki); }
+.side-box { position: relative; background: rgba(13, 0, 21, .035); padding: 28px 24px; border: 1px solid var(--line-soft); border-top: 1px solid var(--koki); }
 .side-box h2 { font-family: var(--mincho); font-size: 17px; font-weight: 600; letter-spacing: .1em; color: var(--head); margin-bottom: 12px; }
 .side-box p, .side-box li { font-size: 14px; color: var(--text); line-height: 1.9; }
 .side-box ul li { position: relative; padding-left: 16px; }
@@ -502,7 +485,7 @@ main { display: block; padding-top: var(--header-h); }
 .privacy ol { list-style: decimal; padding-left: 1.4em; margin-top: 10px; }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--shikkoku); color: rgba(251, 250, 245, .8); padding: 60px 0 36px; border-top: 1px solid var(--line-soft); }
+.site-footer { --line-soft: rgba(251, 250, 245, .12); background: var(--shikon); color: rgba(251, 250, 245, .8); padding: 60px 0 36px; border-top: 1px solid var(--line-soft); }
 .footer-grid { display: grid; gap: 30px; }
 .footer-brand p { margin-top: 16px; font-size: 13.5px; color: rgba(251, 250, 245, .6); line-height: 1.9; }
 .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
@@ -686,7 +669,7 @@ main { display: block; padding-top: var(--header-h); }
 .lang-switch a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: var(--line); }
 .lang-switch a[aria-current] { color: var(--kinari); background: var(--koki); }
 .lang-switch a[aria-current]::before, .lang-switch a[aria-current] + a::before { display: none; }
-@media (hover: hover) { .lang-switch a:not([aria-current]):hover { color: var(--kinari); } }
+@media (hover: hover) { .lang-switch a:not([aria-current]):hover { color: var(--head); } }
 
 /* 手機・タブレット（959px 以下）：ヘッダーは頁頂だけに置き、スクロールするとロゴと言語切替は内容と一緒に流れる。
    メニューボタンだけが右上に浮き、言語切替はメニューの最下段（main.js が .nav-lang として複製）にも出す */
@@ -696,11 +679,11 @@ main { display: block; padding-top: var(--header-h); }
   .site-header .wrap { padding-right: calc(22px + 44px + 14px); }
   .nav-toggle {
     position: fixed; top: calc((var(--header-h) - 44px) / 2); right: 22px; z-index: 60;
-    background: rgba(13, 0, 21, .9); border-color: rgba(251, 250, 245, .28); box-shadow: 0 4px 18px rgba(13, 0, 21, .25);
+    background: rgba(251, 250, 245, .94); border-color: rgba(13, 0, 21, .22); box-shadow: 0 4px 18px rgba(13, 0, 21, .12);
   }
-  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { background: var(--kinari); }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { background: var(--shikkoku); }
   .nav-open .nav-toggle span { background: transparent; }
-  .nav-open .site-header { position: fixed; background: rgba(13, 0, 21, .96); border-bottom-color: var(--line-soft); }
+  .nav-open .site-header { position: fixed; background: rgba(251, 250, 245, .97); border-bottom-color: var(--line-soft); }
   .nav-open .site-header .wrap > .lang-switch { visibility: hidden; }
   .global-nav .nav-lang { width: fit-content; margin: 26px auto 0; }
   .global-nav .nav-lang a { min-width: 72px; height: 44px; padding: 0 18px; border: 0; justify-content: center; align-items: center; font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .06em; }

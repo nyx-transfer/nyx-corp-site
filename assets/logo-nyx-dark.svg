@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="283 112 574 150" width="574" height="150" role="img" aria-label="株式会社ニュクス（Nyx Co., Ltd.）">
+  <!-- 株式会社ニュクス 公式ロゴ・淡い地に置く版（logo-nyx.svg の白と藤紫を漆黒と濃い藤紫に置き換えたもの） -->
+  <defs>
+    <!-- 月蝕の弧：左は暖かい白、頂点は白、右へ藤紫 -->
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="291" y1="0" x2="452" y2="0">
+      <stop offset="0" stop-color="#433d3c"/>
+      <stop offset=".3" stop-color="#0d0015"/>
+      <stop offset=".55" stop-color="#1f0a2e"/>
+      <stop offset=".72" stop-color="#4a2a78"/>
+      <stop offset=".88" stop-color="#6a4fc0"/>
+      <stop offset="1" stop-color="#7a62d0"/>
+    </linearGradient>
+    <!-- 弧の左下の先端を夜に溶かす -->
+    <linearGradient id="arcFade" gradientUnits="userSpaceOnUse" x1="300" y1="242" x2="318" y2="196">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="arcMask" maskUnits="userSpaceOnUse" x="283" y="112" width="200" height="150">
+      <rect x="283" y="112" width="200" height="150" fill="url(#arcFade)"/>
+    </mask>
+    <!-- X：左上・左下は白、右へ藤紫 -->
+    <linearGradient id="x" gradientUnits="userSpaceOnUse" x1="782" y1="0" x2="849" y2="0">
+      <stop offset=".35" stop-color="#0d0015"/>
+      <stop offset="1" stop-color="#6a4fc0"/>
+    </linearGradient>
+    <linearGradient id="lineL" gradientUnits="userSpaceOnUse" x1="503" y1="0" x2="584" y2="0">
+      <stop offset="0" stop-color="#0d0015" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#0d0015" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0d0015"/>
+    </linearGradient>
+    <linearGradient id="lineR" gradientUnits="userSpaceOnUse" x1="769" y1="0" x2="851" y2="0">
+      <stop offset="0" stop-color="#0d0015"/>
+      <stop offset=".55" stop-color="#0d0015" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0d0015" stop-opacity="0"/>
+    </linearGradient>
+    <!-- X の「/」は「\」と交わるところで途切れる -->
+    <mask id="xCut" maskUnits="userSpaceOnUse" x="775" y="140" width="80" height="80">
+      <rect x="775" y="140" width="80" height="80" fill="#fff"/>
+      <line x1="782.8" y1="145" x2="849.3" y2="214" stroke="#000" stroke-width="11"/>
+    </mask>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="amberGrad" gradientUnits="userSpaceOnUse" x1="295" y1="0" x2="372" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="amberFade" maskUnits="userSpaceOnUse" x="283" y="112" width="200" height="150">
+      <rect x="283" y="112" width="200" height="150" fill="url(#amberGrad)"/>
+    </mask>
+    <radialGradient id="starHalo">
+      <stop offset="0" stop-color="#fbfaf5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fbfaf5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="amber" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- マーク：月蝕の弧＋四角星 -->
+  <g mask="url(#arcMask)">
+    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="#fbfaf5" opacity=".55" filter="url(#amber)" mask="url(#amberFade)"/>
+    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="url(#arc)" filter="url(#glow)"/>
+  </g>
+  <circle cx="373" cy="192" r="9" fill="url(#starHalo)"/>
+  <path d="M373 152.5C373.6 179.4 375.4 189.6 376.0 188.4C377.5 187.8 383.5 191.4 406.0 192.0C383.5 192.6 377.5 196.2 376.0 195.6C375.4 194.4 373.6 204.7 373.0 232.0C372.4 204.7 370.6 194.4 370.0 195.6C368.5 196.2 362.5 192.6 340.0 192.0C362.5 191.4 368.5 187.8 370.0 188.4C370.6 189.6 372.4 179.4 373.0 152.5Z" fill="#0d0015" filter="url(#glow)"/>
+
+  <!-- ロゴタイプ NYX（上下は水平に切りそろえる） -->
+  <clipPath id="cap"><rect x="490" y="149" width="370" height="61.5"/></clipPath>
+  <g clip-path="url(#cap)">
+    <path d="M503 149H509V210.5H503ZM566.8 149H572.5V210.5H566.8ZM503 149H505.8L572.5 204.6V210.5H572L503 153.5Z" fill="#0d0015"/>
+    <path d="M645.6 145L680 182.5L713.7 145M680 182V214" fill="none" stroke="#0d0015" stroke-width="6" stroke-linejoin="miter"/>
+    <path d="M782.8 145L849.3 214" stroke="url(#x)" stroke-width="6.2"/>
+    <path d="M848.4 145L780.1 214" stroke="url(#x)" stroke-width="6.2" mask="url(#xCut)"/>
+  </g>
+
+  <!-- ニュクス と両側の罫線 -->
+  <g fill="none" stroke="#0d0015" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M614.5 239.5H629.5M611.5 253.5H632.5"/>
+    <path d="M653.5 243.5H663.5V255M650.5 255.5H668"/>
+    <path d="M695.5 235L688 245.5M693 239.5H704.5Q702.5 249.5 690.5 256"/>
+    <path d="M726.5 239.5H740Q735.5 250.5 724.5 256M733 248.5L742.5 255.5"/>
+  </g>
+  <path d="M503 248.75H584" stroke="url(#lineL)" stroke-width="1.6"/>
+  <path d="M769 248.75H851" stroke="url(#lineR)" stroke-width="1.6"/>
+</svg>
