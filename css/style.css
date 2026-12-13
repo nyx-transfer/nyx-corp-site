@@ -265,7 +265,6 @@ main { display: block; padding-top: var(--header-h); }
 .mq-small .mq-track { animation-duration: 60s; animation-direction: reverse; }
 .mq-small span { padding: 0 1.2em; font-family: var(--mincho); font-size: clamp(13px, 1.6vw, 17px); letter-spacing: .3em; color: rgba(13, 0, 21, .5); }
 .mq-small span:nth-child(even) { color: var(--shikkoku); }
-.mq-big i:nth-of-type(even) { background: var(--koki); } /* 墨と深緋の点が交互に */
 @keyframes mq { to { transform: translateX(-50%); } }
 .hero-lead { margin-top: 24px; max-width: 34em; color: var(--binro); font-size: 15px; }
 .hero-actions { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
@@ -558,8 +557,9 @@ main { display: block; padding-top: var(--header-h); }
 
 @media (hover: hover) {
   .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+  .btn:hover { border-color: var(--koki); } /* 深緋が満ちたら縁も深緋に */
   .btn:hover .arrow, .text-link:hover .arrow { transform: translateX(4px); }
-  .btn-ghost:hover { border-color: var(--koki); color: var(--kinari); }
+  .btn-ghost:hover { border-color: var(--shikkoku); color: var(--kinari); }
   .text-link::after { transform: scaleX(.35); }
   .text-link:hover::after, a.biz-card:hover .text-link::after { transform: scaleX(1); }
   a.biz-card:hover::before { opacity: 1; }
