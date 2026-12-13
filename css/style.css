@@ -96,9 +96,8 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top: 0; }
 .site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; flex: none; line-height: 1; }
-/* 公式ロゴ（assets/logo-header.png 745×224：濃紺地の周囲を透過でぼかし、夜空・ヘッダーに溶かす）
-   --lh はロゴ本体（マーク＋NYX＋ニュクス 136px 分）の表示高さ。ぼかし余白は負のマージンで相殺する */
-.logo-img { --lh: 40px; display: block; width: auto; max-width: none; height: calc(var(--lh) * 224 / 136); margin: calc(var(--lh) * -44 / 136) calc(var(--lh) * -90 / 136); }
+/* 公式ロゴ（assets/logo-header.png 575×142：濃紺地を抜いた透過PNG。--lh が表示高さ） */
+.logo-img { --lh: 40px; display: block; width: auto; max-width: none; height: var(--lh); }
 .site-footer .logo-img { --lh: 52px; }
 
 .nav-toggle {
