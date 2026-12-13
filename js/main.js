@@ -47,6 +47,16 @@
   };
   var T = I18N[root.lang] || I18N.ja;
 
+  /* phones: the header (and its language switcher) scrolls away, so the
+     switcher is copied to the bottom of the menu as well (hidden on desktop) */
+  var gnav = document.querySelector('.global-nav');
+  var lsw = document.querySelector('.site-header .lang-switch');
+  if (gnav && lsw) {
+    var navLang = lsw.cloneNode(true);
+    navLang.classList.add('nav-lang');
+    gnav.appendChild(navLang);
+  }
+
   /* language switcher: keep the current #section when switching language */
   document.querySelectorAll('.lang-switch a').forEach(function (a) {
     a.addEventListener('click', function () {
