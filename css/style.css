@@ -322,7 +322,7 @@ main { display: block; padding-top: var(--header-h); }
 .news-list p { color: var(--head); }
 .news-list .tag { display: inline-block; margin-right: 12px; padding: 0 10px; font-size: 11px; letter-spacing: .12em; border: 1px solid var(--line); color: var(--ginnezu); vertical-align: 2px; }
 
-/* ---------- CTA band: 夜に浮かぶ赤い輪と麻の葉 ---------- */
+/* ---------- CTA band: 夜に浮かぶ山吹色の輪と麻の葉 ---------- */
 .cta-band {
   position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--kinari); isolation: isolate;
   background: radial-gradient(60% 90% at 50% 50%, rgba(100, 1, 37, .3), var(--shikkoku) 75%);
@@ -331,7 +331,7 @@ main { display: block; padding-top: var(--header-h); }
 .cta-band::before { /* 皆既の輪 */
   content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(560px, 120vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, var(--shikkoku) 0 58%, transparent 59%);
-  box-shadow: 0 0 0 1px rgba(201, 23, 30, .55), 0 0 60px 6px rgba(201, 23, 30, .28), inset 0 0 50px rgba(201, 23, 30, .35);
+  box-shadow: 0 0 0 1px rgba(248, 181, 0, .5), 0 0 60px 6px rgba(248, 181, 0, .16), inset 0 0 50px rgba(248, 181, 0, .2);
 }
 .cta-band::after {
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: .18; background-image: var(--asanoha); background-size: 24px auto;
