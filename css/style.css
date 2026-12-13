@@ -96,7 +96,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top: 0; }
 .site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; flex: none; line-height: 1; }
-/* 公式ロゴ（assets/logo-header.png 575×142：濃紺地を抜いた透過PNG。--lh が表示高さ） */
+/* 公式ロゴ（assets/logo-nyx.svg 574×150：背景なしで描き起こしたベクター。--lh が表示高さ） */
 .logo-img { --lh: 40px; display: block; width: auto; max-width: none; height: var(--lh); }
 .site-footer .logo-img { --lh: 52px; }
 
@@ -366,9 +366,10 @@ main { display: block; padding-top: var(--header-h); }
 .svc-index a span { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--red-text); letter-spacing: .14em; }
 
 .service { position: relative; padding: 92px 0; overflow: hidden; background: var(--shikkoku); border-top: 1px solid var(--line-soft); }
-.service-head { position: relative; display: grid; gap: 8px; padding-top: 34px; }
+/* 大きな番号は常に右側。見出しが番号に掛からないよう、番号の幅（約0.86em）＋16px を右に空ける */
+.service-head { --num: clamp(110px, 30vw, 220px); position: relative; display: grid; gap: 8px; padding-top: 34px; padding-right: calc(var(--num) * .86 + 16px); }
 .service-head .num {
-  position: absolute; right: -6px; top: -78px; z-index: 0; font-family: var(--serif); font-size: clamp(110px, 30vw, 220px); font-weight: 500; line-height: 1;
+  position: absolute; right: -6px; top: -78px; z-index: 0; font-family: var(--serif); font-size: var(--num); font-weight: 500; line-height: 1;
   color: transparent; -webkit-text-stroke: 1px rgba(201, 23, 30, .45); letter-spacing: 0; pointer-events: none;
 }
 .service-head .en { position: relative; font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .3em; color: var(--red-text); text-transform: uppercase; }
@@ -652,8 +653,7 @@ main { display: block; padding-top: var(--header-h); }
   .biz-card.sub { grid-column: span 2; padding: 34px 32px; }
   .service-body { grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: start; }
   .service:nth-of-type(even) .service-body .visual { order: -1; }
-  .service:nth-of-type(even) .service-head .num { right: auto; left: -14px; top: -150px; }
-  .service:nth-of-type(odd) .service-head .num { top: -150px; }
+  .service-head .num { top: -150px; }
   .visual { position: sticky; top: calc(var(--header-h) + 32px); }
   .svc-index { grid-template-columns: repeat(4, 1fr); column-gap: 28px; }
   .flow { grid-template-columns: repeat(5, 1fr); }
