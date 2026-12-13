@@ -95,11 +95,11 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 /* ヒーローがある頁はヘッダーの下まで夜空を広げる */
 main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top: 0; }
 .site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.logo { display: flex; align-items: center; gap: 12px; line-height: 1; }
-.logo-mark { width: 30px; height: 30px; color: var(--kinari); flex: none; }
-.logo-mark path { fill: var(--koki); stroke: var(--koki); }
-.logo-text b { display: block; font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .34em; color: var(--head); }
-.logo-text small { display: block; margin-top: 5px; font-size: 10px; letter-spacing: .2em; color: var(--usuzumi); }
+.logo { display: flex; align-items: center; flex: none; line-height: 1; }
+/* 公式ロゴ（assets/logo-header.png 745×224：濃紺地の周囲を透過でぼかし、夜空・ヘッダーに溶かす）
+   --lh はロゴ本体（マーク＋NYX＋ニュクス 136px 分）の表示高さ。ぼかし余白は負のマージンで相殺する */
+.logo-img { --lh: 40px; display: block; width: auto; max-width: none; height: calc(var(--lh) * 224 / 136); margin: calc(var(--lh) * -44 / 136) calc(var(--lh) * -90 / 136); }
+.site-footer .logo-img { --lh: 52px; }
 
 .nav-toggle {
   width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
@@ -503,7 +503,6 @@ main { display: block; padding-top: var(--header-h); }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--shikkoku); color: rgba(251, 250, 245, .8); padding: 60px 0 36px; border-top: 1px solid var(--line-soft); }
-.site-footer .logo-text small { color: rgba(251, 250, 245, .55); }
 .footer-grid { display: grid; gap: 30px; }
 .footer-brand p { margin-top: 16px; font-size: 13.5px; color: rgba(251, 250, 245, .6); line-height: 1.9; }
 .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
@@ -623,6 +622,7 @@ main { display: block; padding-top: var(--header-h); }
 }
 @media (min-width: 960px) {
   :root { --header-h: 78px; }
+  .site-header .logo-img { --lh: 44px; }
   body { font-size: 16px; }
   .nav-toggle { display: none; }
   .global-nav { position: static; inset: auto; opacity: 1; visibility: visible; transform: none; background: none; border: 0; padding: 0; min-height: 0; overflow: visible; display: flex; align-items: center; gap: 36px; }
@@ -690,11 +690,11 @@ main { display: block; padding-top: var(--header-h); }
 
 @media (max-width: 419px) {
   .site-header .wrap { padding: 0 16px; gap: 8px; }
-  .logo { gap: 10px; }
-  .logo-text small { letter-spacing: .1em; }
+  .site-header .logo-img { --lh: 36px; }
 }
+@media (max-width: 374px) { .site-header .logo-img { --lh: 32px; } }
 @media (max-width: 359px) {
-  .logo-text small { display: none; }
+  .site-header .logo-img { --lh: 26px; }
   .lang-switch a { min-width: 36px; padding: 0 7px; }
 }
 @media (min-width: 960px) {
