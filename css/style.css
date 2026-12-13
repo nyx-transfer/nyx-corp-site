@@ -261,8 +261,7 @@ main { display: block; padding-top: var(--header-h); }
 /* 月蝕を広告の主視覚に見立てるトンボ（SVG内） */
 .eclipse .kv { transform-box: view-box; transform-origin: 400px 420px; transform: translate(-70px, -34px) scale(.74); }
 /* 媒体名が流れる帯 */
-.mq { position: relative; overflow: hidden; padding: 30px 0 26px; background: var(--zouge); border-top: 1px solid var(--line-soft); }
-.mq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 30% 50%, rgba(248, 181, 0, .12), transparent 70%); }
+.mq { position: relative; overflow: hidden; padding: 30px 0 26px; background: var(--kinari); border-top: 1px solid var(--line-soft); }
 .mq-row { overflow: hidden; }
 .mq-track { display: flex; align-items: center; width: max-content; white-space: nowrap; animation: mq 48s linear infinite; }
 .mq-big span { padding: 0 .32em; font-family: var(--serif); font-size: clamp(46px, 8.4vw, 112px); font-weight: 600; line-height: 1.05; letter-spacing: .03em; color: var(--shikkoku); }
