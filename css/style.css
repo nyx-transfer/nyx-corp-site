@@ -1,12 +1,11 @@
 /* =========================================================
    株式会社ニュクス / Nyx Co., Ltd. — corporate site
    テーマ「月蝕」: 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
-   配色「墨」: 生成りの紙に漆黒の墨。月も墨で刷り、深緋は小さな差し色だけ（見出しの印・下線・行星・トンボ・SCROLL の光・ボタンのホバー）。事業カードはカーソルの位置に桜色の光
+   配色「墨」: 生成りの紙に漆黒の墨。月も墨で刷り、深緋は小さな差し色だけ（見出しの印・下線・行星・トンボ・SCROLL の光・ボタンのホバー）。事業カードはカーソルの位置に淡い深緋の光
    色はすべて日本の伝統色（和色大辞典 colordic.org/w の値）
      黒 #2b2b2b / 漆黒 #0d0015 / 檳榔子染 #433d3c / 黒橡 #544a47 / 消炭色 #524e4d
      鈍色 #727171 / 薄墨色 #a3a3a2 / 銀鼠 #afafb0 / 生成り色 #fbfaf5 / 胡粉色 #fffffc / 白練 #f3f3f2
      深緋 #c9171e / 猩々緋 #e2041b / 臙脂 #b94047 / 銀朱 #c85554 / 韓紅 #e95464 / 葡萄色 #640125
-     桜色 #fef4f4 / 鴇色 #f4b3c2
    Mobile-first. No build step. No external libraries.
    ========================================================= */
 
@@ -28,7 +27,6 @@
   --ginshu: #c85554;      /* 銀朱 */
   --karakurenai: #e95464; /* 韓紅（暗い背景の小さな赤文字用） */
   --ebi: #640125;         /* 葡萄色 */
-  --sakura: #fef4f4;      /* 桜色（事業カードのホバー） */
 
   /* 生成りの地の上では、淡すぎる灰と赤を一段濃くする */
   --text: var(--binro);
@@ -289,9 +287,9 @@ main { display: block; padding-top: var(--header-h); }
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   transition: background-color .5s var(--ease);
 }
-.biz-card::before { /* カーソルに追従する桜色の光（main.js が --mx / --my を更新） */
+.biz-card::before { /* カーソルに追従する淡い深緋の光（main.js が --mx / --my を更新） */
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--ease);
-  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(244, 179, 194, .34), rgba(254, 244, 244, .5) 45%, transparent 70%);
+  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(201, 23, 30, .13), rgba(201, 23, 30, .05) 45%, transparent 70%);
 }
 .biz-card::after { /* 上辺の深緋の線 */
   content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--koki); transform: scaleX(.12); transform-origin: left; transition: transform .7s var(--ease-io);
