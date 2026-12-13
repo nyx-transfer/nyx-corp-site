@@ -313,12 +313,12 @@ main { display: block; padding-top: var(--header-h); }
 
 /* ---------- CTA band: 白い紙に浮かぶ墨の輪と麻の葉 ---------- */
 .cta-band {
-  position: relative; overflow: hidden; padding: 110px 0; text-align: center; color: var(--shikkoku); isolation: isolate;
+  position: relative; overflow: hidden; padding: 130px 0; text-align: center; color: var(--shikkoku); isolation: isolate;
   background: var(--kinari);
   border-top: 1px solid var(--line-soft);
 }
 .cta-band::before { /* 皆既の輪 */
-  content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(560px, 120vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(600px, 142vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, var(--kinari) 0 58%, transparent 59%);
   box-shadow: 0 0 0 1px rgba(13, 0, 21, .28), 0 0 60px 6px rgba(13, 0, 21, .04);
 }
@@ -330,6 +330,14 @@ main { display: block; padding-top: var(--header-h); }
 .cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
 .cta-band h2 { font-family: var(--mincho); font-size: clamp(23px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--shikkoku); }
 .cta-band p { margin: 18px auto 34px; max-width: 34em; color: var(--binro); }
+/* タブレット以上: 輪を大きくし、文字は一回り小さく・幅を絞って、輪の内側に余白を残す */
+@media (min-width: 700px) {
+  .cta-band { display: flex; align-items: center; justify-content: center; min-height: 800px; padding: 60px 0; }
+  .cta-band::before { width: 680px; }
+  .cta-band .wrap { max-width: 580px; }
+  .cta-band h2 { font-size: 28px; }
+  .cta-band p { max-width: 27em; font-size: 15px; }
+}
 
 
 /* ---------- services page ---------- */
