@@ -160,6 +160,17 @@
     window.setTimeout(function () { swap(); window.setInterval(swap, 2600); }, root.classList.contains('intro-seen') ? 1600 : 4200);
   }
 
+  /* cards: soft 桜色 light that follows the pointer */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('a.biz-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   /* contact form */
   var form = document.getElementById('contact-form');
   if (!form) return;

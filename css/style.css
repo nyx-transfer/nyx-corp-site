@@ -1,12 +1,12 @@
 /* =========================================================
    株式会社ニュクス / Nyx Co., Ltd. — corporate site
    テーマ「月蝕」: 現代の幾何学アート × 少しの和（麻の葉・すやり霞・月の満ち欠け）
-   配色「藤明かり」: 生成りの紙が地（お問い合わせの帯・footer も同じ白）。ヒーローに紅藤の淡い光、事業カードは触れると桜色
+   配色「藤明かり」: 生成りの紙が地（お問い合わせの帯・footer も同じ白）。ヒーローに紅藤の淡い光、事業カードはカーソルの位置に桜色の光
    色はすべて日本の伝統色（和色大辞典 colordic.org/w の値）
      黒 #2b2b2b / 漆黒 #0d0015 / 檳榔子染 #433d3c / 黒橡 #544a47 / 消炭色 #524e4d
      鈍色 #727171 / 薄墨色 #a3a3a2 / 銀鼠 #afafb0 / 生成り色 #fbfaf5 / 胡粉色 #fffffc / 白練 #f3f3f2
      深緋 #c9171e / 猩々緋 #e2041b / 臙脂 #b94047 / 銀朱 #c85554 / 韓紅 #e95464 / 葡萄色 #640125
-     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf
+     山吹色 #f8b500 / 山吹茶 #c89932 / 象牙色 #f8f4e6 / 桜色 #fef4f4 / 紅藤 #cca6bf / 鴇色 #f4b3c2
    Mobile-first. No build step. No external libraries.
    ========================================================= */
 
@@ -293,9 +293,9 @@ main { display: block; padding-top: var(--header-h); }
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   transition: background-color .5s var(--ease);
 }
-.biz-card::before { /* 触れると桜色に染まる */
+.biz-card::before { /* カーソルに追従する桜色の光（main.js が --mx / --my を更新） */
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--ease);
-  background: var(--sakura);
+  background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(244, 179, 194, .34), rgba(254, 244, 244, .5) 45%, transparent 70%);
 }
 .biz-card::after { /* 上辺の深緋の線 */
   content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--koki); transform: scaleX(.12); transform-origin: left; transition: transform .7s var(--ease-io);
