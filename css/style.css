@@ -746,7 +746,8 @@ html:lang(en) .biz-card h3, html:lang(en) .flow b, html:lang(en) .block-title, h
 html:lang(en) .global-nav a span { display: none; }
 @media (min-width: 960px) {
   html:lang(en) .global-nav a { font-size: 14px; font-family: var(--sans); }
-  html:lang(en) .hero h1 { font-size: clamp(46px, 4.5vw, 64px); }
+  html:lang(en) .hero h1 { font-size: clamp(46px, 4.5vw, 60px); } /* 60px まで：“What you want to say,” が 560px の欄に 1 行で収まる */
+  html:lang(en) .hero h1 .ln > span { white-space: nowrap; }
   html:lang(zh-Hant) .hero h1 { font-size: clamp(36px, 3.4vw, 48px); }
 }
 
