@@ -35,7 +35,7 @@
       ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, skip); });
     };
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, skip, { passive: true }); });
-    window.setTimeout(function () { window.removeEventListener('resize', aim); skip(); }, 4500);
+    window.setTimeout(function () { window.removeEventListener('resize', aim); skip(); }, 5800);
   }
 
   /* header: transparent at the very top, frosted after scrolling */
@@ -179,7 +179,7 @@
         for (var m = 0; m < marks.length; m++) marks[m].classList.toggle('on', m === k - 1);
       }, 400);
     };
-    window.setTimeout(function () { swap(); window.setInterval(swap, 2600); }, root.classList.contains('intro-seen') ? 1600 : 4200);
+    window.setTimeout(function () { swap(); window.setInterval(swap, 2600); }, root.classList.contains('intro-seen') ? 1600 : 5500);
   }
 
   /* cards: soft 桜色 light that follows the pointer */
