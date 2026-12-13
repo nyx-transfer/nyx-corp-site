@@ -510,33 +510,48 @@ main { display: block; padding-top: var(--header-h); }
 @keyframes orbitin { from { opacity: 0; transform: rotate(-14deg) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
-/* 1) opening */
-.hero-art::before { animation: fade 1s ease-out both; }
-.hero-cue > * { animation: fade 1.2s 2.9s both; }
-.hero-media { animation: fade 1.2s 2.6s both; }
-.eclipse .kv { animation: fade 1.6s 2.3s both; } /* 本体の opacity はスクロール用に空けておく */
-.ec-orbit { animation: orbitin 1.6s .2s var(--ease) both; }
-.ec-ring { stroke-dasharray: 1; animation: draw 1.6s .3s var(--ease-io) both; }
-.ec-ring2 { animation-delay: .5s; }
-.ec-moon { animation: moonin 1.4s .4s var(--ease) both; }
-.ec-pale { opacity: 0; animation: pale 2.2s .4s ease-in-out both; }
-.ec-halo-in { animation: moonin 1.4s .6s ease-out both; }
-.ec-shadow { animation: shadowin 1.8s .9s cubic-bezier(.45, 0, .2, 1) both; }
-.ec-line { animation: fade 1.2s .8s both; }
-.ec-kasumi { animation: kasumiin 1.4s 1.7s var(--ease) both; }
-.hero-en { animation: up .9s 1.7s ease-out both; }
-.hero h1 .ln > span { animation: lineup 1s 1.9s cubic-bezier(.2, .8, .2, 1) both; }
-.hero h1 .ln ~ .ln > span { animation-delay: 2.08s; }
-.hero-lead { animation: up .9s 2.35s ease-out both; }
-.hero-actions { animation: up .9s 2.5s ease-out both; }
+/* 1) opening — 漆黒の幕にロゴ → 幕が月の大きさまで丸く絞られ、その黒い円がそのまま墨の月になる → 影が滑り込んで月蝕、見出しが上がる（約4秒） */
+.opening { position: fixed; inset: 0; z-index: 1000; animation: ophide 0s 2.35s both; } /* 終わったら見えなくする（クリックも通す） */
+.op-curtain {
+  position: absolute; inset: 0; background: var(--shikkoku);
+  clip-path: circle(150vmax at var(--mx, 72%) var(--my, 42%)); /* --mx/--my/--mr は main.js が月の位置から入れる */
+  animation: opiris .85s 1.2s cubic-bezier(.7, 0, .2, 1) both, opfade .3s 2.03s ease-out both;
+}
+.op-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 20px; animation: opout .3s 1s ease-in both; }
+.op-mark img { width: min(300px, 62vw); height: auto; animation: oplogo .7s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.op-mark small { font-family: var(--serif); font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: .5em; text-indent: .5em; white-space: nowrap; color: rgba(251, 250, 245, .75); animation: up .6s .35s ease-out both; }
+@keyframes oplogo { from { opacity: 0; filter: blur(6px); transform: scale(.96); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes opout { to { opacity: 0; } }
+@keyframes opiris { to { clip-path: circle(var(--mr, 18vmin) at var(--mx, 72%) var(--my, 42%)); } }
+@keyframes opfade { to { opacity: 0; } }
+@keyframes ophide { to { visibility: hidden; } }
+.intro-seen .opening { display: none; }
+
+.hero-art::before { animation: fade .8s 1.2s ease-out both; }
+.hero-cue > * { animation: fade 1s 3.2s both; }
+.hero-media { animation: fade 1s 3s both; }
+.eclipse .kv { animation: fade 1.2s 2.8s both; } /* 本体の opacity はスクロール用に空けておく */
+.ec-orbit { animation: orbitin 1.3s 1.25s var(--ease) both; }
+.ec-ring { stroke-dasharray: 1; animation: draw 1.3s 1.3s var(--ease-io) both; }
+.ec-ring2 { animation-delay: 1.45s; }
+.ec-pale { display: none; } /* 月は幕の黒い円から受け継ぐので、淡い層から浮かび上がらせない */
+.ec-halo-in { animation: moonin 1.2s 1.7s ease-out both; }
+.ec-shadow { animation: shadowin 1.4s 1.95s cubic-bezier(.45, 0, .2, 1) both; }
+.ec-line { animation: fade 1s 1.7s both; }
+.ec-kasumi { animation: kasumiin 1.2s 2.4s var(--ease) both; }
+.hero-en { animation: up .8s 2.4s ease-out both; }
+.hero h1 .ln > span { animation: lineup .9s 2.5s cubic-bezier(.2, .8, .2, 1) both; }
+.hero h1 .ln ~ .ln > span { animation-delay: 2.62s; }
+.hero-lead { animation: up .8s 2.85s ease-out both; }
+.hero-actions { animation: up .8s 2.95s ease-out both; }
 /* 2回目以降の訪問（同一セッション）は開場を省略 */
-.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-moon, .ec-pale, .ec-halo-in, .ec-shadow, .ec-line, .ec-kasumi, .hero-cue > *, .hero-en, .hero-lead, .hero-actions, .hero-media, .kv),
+.intro-seen .hero :is(.ec-orbit, .ec-ring, .ec-halo-in, .ec-shadow, .ec-line, .ec-kasumi, .hero-cue > *, .hero-en, .hero-lead, .hero-actions, .hero-media, .kv),
 .intro-seen .hero h1 .ln > span, .intro-seen .hero-art::before { animation-delay: 0s !important; animation-duration: 1ms !important; }
 
 /* 2) ambient */
-.ec-breathe { animation: breathe 14s 2.7s ease-in-out infinite alternate; }
-.ec-halo { animation: halo 6s 2.6s ease-in-out infinite alternate; }
-.ec-kasumi path { animation: drift 16s 3.1s ease-in-out infinite alternate; }
+.ec-breathe { animation: breathe 14s 3.4s ease-in-out infinite alternate; }
+.ec-halo { animation: halo 6s 3.3s ease-in-out infinite alternate; }
+.ec-kasumi path { animation: drift 16s 3.6s ease-in-out infinite alternate; }
 .ec-kasumi path + path { animation-duration: 21s; animation-direction: alternate-reverse; }
 .ec-stars circle { animation: twinkle 4s ease-in-out infinite; }
 .ec-stars circle:nth-child(2n) { animation-duration: 5.5s; animation-delay: 1.2s; }
@@ -572,6 +587,7 @@ main { display: block; padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .opening { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .eclipse, .ec-scroll { transform: none !important; }
   .hero-media { display: none; }

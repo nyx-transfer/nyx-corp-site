@@ -16,6 +16,28 @@
 
   var root = document.documentElement;
 
+  /* opening (top page, first visit in a session): aim the closing curtain at the moon;
+     a click, key, wheel or touch skips straight to the finished hero */
+  var opening = document.querySelector('.opening');
+  if (opening && !root.classList.contains('intro-seen')) {
+    var moon = document.querySelector('.ec-moon circle');
+    var aim = function () {
+      if (!moon) return;
+      var r = moon.getBoundingClientRect();
+      opening.style.setProperty('--mx', (r.left + r.width / 2) + 'px');
+      opening.style.setProperty('--my', (r.top + r.height / 2) + 'px');
+      opening.style.setProperty('--mr', (r.width / 2) + 'px');
+    };
+    aim();
+    window.addEventListener('resize', aim);
+    var skip = function () {
+      root.classList.add('intro-seen');
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, skip); });
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, skip, { passive: true }); });
+    window.setTimeout(function () { window.removeEventListener('resize', aim); skip(); }, 4500);
+  }
+
   /* header: transparent at the very top, frosted after scrolling */
   var setScrolled = function () { root.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', setScrolled, { passive: true });
