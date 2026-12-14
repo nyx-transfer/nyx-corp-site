@@ -4,15 +4,14 @@
 
   /* ---------------------------------------------------------------
    * お問い合わせ送信先
-   * TODO: 正式なメールアドレスが決まったら、ここ（1か所）を差し替えてください。
-   *   例) var CONTACT_EMAIL = 'info@nyx-xxxx.co.jp';
+   * アドレスを変える場合は、ここ（1か所）を差し替えてください。
    * GitHub Pages は静的サイトのためサーバー送信ができません。
    * 現在は送信ボタンでメールソフトを起動し、入力内容を本文に入れる方式です。
    * 日本語・繁體中文（zh/）・英語（en/）の全お問い合わせページで共通です。
    * フォーム送信サービス（Formspree 等）を使う場合は、各 contact.html の
    * <form> に action を設定し、下の submit 処理を外してください。
    * --------------------------------------------------------------- */
-  var CONTACT_EMAIL = 'info@example.com';
+  var CONTACT_EMAIL = 'info@nyxjapan.com';
 
   var root = document.documentElement;
 
