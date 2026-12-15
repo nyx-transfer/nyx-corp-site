@@ -271,7 +271,7 @@
           night = n > 0.5;
           logos.forEach(function (img) {
             var src = img.getAttribute('src');
-            img.setAttribute('src', night ? src.replace('logo-nyx-dark.svg', 'logo-nyx.svg') : src.replace(/logo-nyx\.svg$/, 'logo-nyx-dark.svg'));
+            img.setAttribute('src', night ? src.replace('logo-nyx-dark.svg', 'logo-nyx.svg') : src.replace(/logo-nyx\.svg/, 'logo-nyx-dark.svg'));
           });
           if (themeMeta) themeMeta.setAttribute('content', night ? '#0d0015' : '#fbfaf5');
         }
