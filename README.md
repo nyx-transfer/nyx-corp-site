@@ -18,6 +18,7 @@
 | `css/style.css` | 全ページ共通のスタイル |
 | `js/main.js` | メニュー開閉・表示アニメーション・お問い合わせフォーム・言語別の表示文言 |
 | `assets/` | favicon・OGP画像 |
+| `favicon.ico` / `apple-touch-icon.png` | タブ・ホーム画面用アイコン（`assets/favicon.svg` と同じ、ロゴの月弧＋星）。差し替えたら各ページの `?v=` も更新 |
 | `sitemap.xml` / `robots.txt` | 検索エンジン向け |
 
 ## お問い合わせ送信先

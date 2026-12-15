@@ -1,1 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d0015"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fbfaf5" stroke-width="2"/><path d="M39.6 15.2a18 18 0 1 0 9.8 31.8 20.4 20.4 0 0 1-9.8-31.8z" fill="#c9171e"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="263 77 220 220">
+  <!-- ファビコン: 公式ロゴのマーク（月蝕の弧＋四角星）を漆黒の角丸に置いたもの。logo-nyx.svg から抜き出し -->
+  <!-- 株式会社ニュクス 公式ロゴ（assets/logo-official.jpg を基に、背景なしで描き起こし） -->
+  <defs>
+    <!-- 月蝕の弧：左は暖かい白、頂点は白、右へ藤紫 -->
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="291" y1="0" x2="452" y2="0">
+      <stop offset="0" stop-color="#ffe6cf"/>
+      <stop offset=".3" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#fdf6ff"/>
+      <stop offset=".72" stop-color="#d4c0fd"/>
+      <stop offset=".88" stop-color="#a991f7"/>
+      <stop offset="1" stop-color="#8f7be6"/>
+    </linearGradient>
+    <!-- 弧の左下の先端を夜に溶かす -->
+    <linearGradient id="arcFade" gradientUnits="userSpaceOnUse" x1="300" y1="242" x2="318" y2="196">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="arcMask" maskUnits="userSpaceOnUse" x="283" y="112" width="200" height="150">
+      <rect x="283" y="112" width="200" height="150" fill="url(#arcFade)"/>
+    </mask>
+    <!-- X：左上・左下は白、右へ藤紫 -->
+    <linearGradient id="x" gradientUnits="userSpaceOnUse" x1="782" y1="0" x2="849" y2="0">
+      <stop offset=".35" stop-color="#f3f1ec"/>
+      <stop offset="1" stop-color="#9c88ef"/>
+    </linearGradient>
+    <linearGradient id="lineL" gradientUnits="userSpaceOnUse" x1="503" y1="0" x2="584" y2="0">
+      <stop offset="0" stop-color="#f3f1ec" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#f3f1ec" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f3f1ec"/>
+    </linearGradient>
+    <linearGradient id="lineR" gradientUnits="userSpaceOnUse" x1="769" y1="0" x2="851" y2="0">
+      <stop offset="0" stop-color="#f3f1ec"/>
+      <stop offset=".55" stop-color="#f3f1ec" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f3f1ec" stop-opacity="0"/>
+    </linearGradient>
+    <!-- X の「/」は「\」と交わるところで途切れる -->
+    <mask id="xCut" maskUnits="userSpaceOnUse" x="775" y="140" width="80" height="80">
+      <rect x="775" y="140" width="80" height="80" fill="#fff"/>
+      <line x1="782.8" y1="145" x2="849.3" y2="214" stroke="#000" stroke-width="11"/>
+    </mask>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="amberGrad" gradientUnits="userSpaceOnUse" x1="295" y1="0" x2="372" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="amberFade" maskUnits="userSpaceOnUse" x="283" y="112" width="200" height="150">
+      <rect x="283" y="112" width="200" height="150" fill="url(#amberGrad)"/>
+    </mask>
+    <radialGradient id="starHalo">
+      <stop offset="0" stop-color="#fff8ee" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff8ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="amber" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs><rect x="263" y="77" width="220" height="220" rx="48" fill="#0d0015"/>
+
+  <!-- マーク：月蝕の弧＋四角星 -->
+  <g mask="url(#arcMask)">
+    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="#ff9d55" opacity=".55" filter="url(#amber)" mask="url(#amberFade)"/>
+    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="url(#arc)" filter="url(#glow)"/>
+  </g>
+  <circle cx="373" cy="192" r="9" fill="url(#starHalo)"/>
+  <path d="M373 152.5C373.6 179.4 375.4 189.6 376.0 188.4C377.5 187.8 383.5 191.4 406.0 192.0C383.5 192.6 377.5 196.2 376.0 195.6C375.4 194.4 373.6 204.7 373.0 232.0C372.4 204.7 370.6 194.4 370.0 195.6C368.5 196.2 362.5 192.6 340.0 192.0C362.5 191.4 368.5 187.8 370.0 188.4C370.6 189.6 372.4 179.4 373.0 152.5Z" fill="#fffdf8" filter="url(#glow)"/>
+
+  </svg>
