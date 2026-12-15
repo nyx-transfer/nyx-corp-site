@@ -339,6 +339,7 @@ main { display: block; padding-top: var(--header-h); }
 }
 .cta-band .eyebrow { color: var(--accent2); }
 .cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
+.cta-band .eyebrow::before, .cta-band .eyebrow::after { background: currentColor; } /* 帯の左右の線は文字と同じ色 */
 .cta-band h2 { font-family: var(--mincho); font-size: clamp(21px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--shikkoku); }
 .cta-band p { margin: 18px auto 34px; max-width: 34em; color: var(--binro); }
 /* タブレット以上: 輪を大きくし、文字は一回り小さく・幅を絞って、輪の内側に余白を残す */
