@@ -39,10 +39,6 @@
       <rect x="775" y="140" width="80" height="80" fill="#fff"/>
       <line x1="782.8" y1="145" x2="849.3" y2="214" stroke="#000" stroke-width="11"/>
     </mask>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="2.2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <linearGradient id="amberGrad" gradientUnits="userSpaceOnUse" x1="295" y1="0" x2="372" y2="0">
       <stop offset="0" stop-color="#fff"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
@@ -54,17 +50,17 @@
       <stop offset="0" stop-color="#fff8ee" stop-opacity=".9"/>
       <stop offset="1" stop-color="#fff8ee" stop-opacity="0"/>
     </radialGradient>
-    <filter id="amber" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
-  </defs><rect x="263" y="77" width="220" height="220" rx="48" fill="#0d0015"/>
+  </defs>
+  <rect x="263" y="77" width="220" height="220" rx="48" fill="#0d0015"/>
 
   <!-- マーク：月蝕の弧＋四角星 -->
   <g mask="url(#arcMask)">
-    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="#ff9d55" opacity=".55" filter="url(#amber)" mask="url(#amberFade)"/>
-    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="url(#arc)" filter="url(#glow)"/>
+    <!-- 光暈はぼかしフィルタを使わず、半透明の線を重ねて描く（Safari でにじまない） -->
+    <g mask="url(#amberFade)" fill="none" stroke="#ff9d55" stroke-linejoin="round"><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="12" stroke-opacity="0.035"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="9" stroke-opacity="0.05"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="6" stroke-opacity="0.07"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="3.5" stroke-opacity="0.09"/></g>
+    <g fill="none" stroke="url(#arc)" stroke-linejoin="round"><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="9" stroke-opacity="0.025"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="7" stroke-opacity="0.035"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="5" stroke-opacity="0.05"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="3.4" stroke-opacity="0.07"/><path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" stroke-width="2" stroke-opacity="0.09"/></g>
+    <path d="M300.53 239.44A79.94 79.94 0 1 1 450.37 192.77A78.71 78.71 0 1 0 300.53 239.44Z" fill="url(#arc)"/>
   </g>
   <circle cx="373" cy="192" r="9" fill="url(#starHalo)"/>
-  <path d="M373 152.5C373.6 179.4 375.4 189.6 376.0 188.4C377.5 187.8 383.5 191.4 406.0 192.0C383.5 192.6 377.5 196.2 376.0 195.6C375.4 194.4 373.6 204.7 373.0 232.0C372.4 204.7 370.6 194.4 370.0 195.6C368.5 196.2 362.5 192.6 340.0 192.0C362.5 191.4 368.5 187.8 370.0 188.4C370.6 189.6 372.4 179.4 373.0 152.5Z" fill="#fffdf8" filter="url(#glow)"/>
+  <path d="M373 152.5C373.6 179.4 375.4 189.6 376.0 188.4C377.5 187.8 383.5 191.4 406.0 192.0C383.5 192.6 377.5 196.2 376.0 195.6C375.4 194.4 373.6 204.7 373.0 232.0C372.4 204.7 370.6 194.4 370.0 195.6C368.5 196.2 362.5 192.6 340.0 192.0C362.5 191.4 368.5 187.8 370.0 188.4C370.6 189.6 372.4 179.4 373.0 152.5Z" fill="#fffdf8"/>
 
   </svg>
