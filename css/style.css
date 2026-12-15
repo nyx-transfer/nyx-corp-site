@@ -148,7 +148,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 .btn-ghost { background: transparent; color: var(--head); border-color: rgba(13, 0, 21, .35); }
 .btn-ghost::before { background: var(--shikkoku); }
 .text-link { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-size: 14px; font-weight: 500; letter-spacing: .1em; padding-bottom: 5px; }
-.text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform-origin: left; transition: transform .45s var(--ease); }
+.text-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--koki); transform-origin: left; transition: transform .45s var(--ease); }
 .text-link .arrow { width: 14px; height: 14px; transition: transform .25s var(--ease); color: var(--red-text); }
 
 /* ---------- section scaffolding ---------- */
@@ -339,7 +339,7 @@ main { display: block; padding-top: var(--header-h); }
 }
 .cta-band .eyebrow { color: var(--accent2); }
 .cta-band .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent2); flex: none; }
-.cta-band .eyebrow::before, .cta-band .eyebrow::after { background: currentColor; } /* 文字の横・下の線や点は、文字と同じ色（深緋の線は使わない） */
+.cta-band .eyebrow::before, .cta-band .eyebrow::after { background: currentColor; } /* 文字の横の線や点は文字と同じ色。リンク・メニューの下線だけは深緋 */
 .cta-band h2 { font-family: var(--mincho); font-size: clamp(21px, 5.8vw, 34px); font-weight: 600; letter-spacing: .1em; line-height: 1.75; color: var(--shikkoku); }
 .cta-band p { margin: 18px auto 34px; max-width: 34em; color: var(--binro); }
 /* タブレット以上: 輪を大きくし、文字は一回り小さく・幅を絞って、輪の内側に余白を残す */
@@ -690,7 +690,7 @@ main { display: block; padding-top: var(--header-h); }
   .global-nav { position: static; inset: auto; opacity: 1; visibility: visible; transform: none; background: none; border: 0; padding: 0; min-height: 0; overflow: visible; display: flex; align-items: center; gap: 36px; }
   .global-nav a { padding: 6px 0; border: 0; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .12em; color: var(--head); display: block; position: relative; }
   .global-nav a > span:not(.tr) { display: none; }
-  .global-nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .global-nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--koki); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
   .global-nav a[aria-current="page"]::after, .global-nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
   .global-nav a[aria-current="page"] { color: var(--head); }
   .global-nav .nav-cta { margin: 0; padding: 10px 24px; font-size: 13.5px; color: var(--kinari); }
