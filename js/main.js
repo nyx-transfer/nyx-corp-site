@@ -192,6 +192,144 @@
     });
   }
 
+  /* ---------- motion: 墨入れ / 夜になる / 速度で走る帯 / 文字ロール ----------
+     参考: Motion Prompt #146 / #148 / #243 / #156 (MIT) https://showheyohtaki.github.io/motion-prompt/ */
+  if (!reduce && window.CSS && CSS.supports('color', 'color-mix(in srgb, red, blue)')) {
+    var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+    var jobs = [];
+    var queued = false;
+    var runJobs = function () { queued = false; for (var j = 0; j < jobs.length; j++) jobs[j](); };
+    var kick = function () { if (!queued) { queued = true; window.requestAnimationFrame(runJobs); } };
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    window.addEventListener('load', kick);
+
+    /* 墨入れ: character n darkness = clamp(p·(N+2) − n), p 0→1 while the heading
+       rises from 92% to 42% of the screen (always finishing by the end of the page).
+       Headings already on screen when the page opens are shown fully inked. */
+    var inks = [];
+    document.querySelectorAll('.section-title, .cta-band h2').forEach(function (el) {
+      var chars = [];
+      var walk = function (node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            Array.from(c.nodeValue).forEach(function (ch) {
+              if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
+              var s = document.createElement('span'); s.className = 'ink-ch'; s.textContent = ch; frag.appendChild(s); chars.push(s);
+            });
+            node.replaceChild(frag, c);
+          } else if (c.nodeType === 1) walk(c);
+        });
+      };
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      walk(el);
+      var done = el.getBoundingClientRect().top < window.innerHeight * 0.92;
+      inks.push({ el: el, ch: chars, last: -1, done: done });
+    });
+    if (inks.length) {
+      root.classList.add('fx-ink');
+      inks.forEach(function (o) { if (o.done) o.ch.forEach(function (s) { s.style.setProperty('--k', 1); }); });
+      jobs.push(function () {
+        var H = window.innerHeight, maxY = document.documentElement.scrollHeight - H;
+        inks.forEach(function (o) {
+          if (o.done) return;
+          var r = o.el.getBoundingClientRect();
+          if (r.bottom < -50 || r.top > H + 50) return;
+          var start = H * 0.92;
+          var end = Math.max(H * 0.42, r.top - (maxY - window.scrollY) + 4);
+          var p = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
+          if (Math.abs(p - o.last) < 0.002) return;
+          o.last = p;
+          var N = o.ch.length + 2;
+          o.ch.forEach(function (s, n) { s.style.setProperty('--k', clamp(p * N - n, 0, 1).toFixed(3)); });
+        });
+      });
+    }
+
+    /* 夜になる: blend 0→1 over 5%–95% of the screen before the contact band (quadratic in-out) */
+    var band = document.querySelector('.cta-band');
+    if (band) {
+      root.classList.add('fx-night');
+      var stars = document.createElement('div');
+      stars.className = 'fx-stars'; stars.setAttribute('aria-hidden', 'true');
+      [[12, 18], [22, 74], [8, 52], [31, 36], [70, 14], [84, 62], [91, 30], [64, 84], [47, 9], [77, 44], [17, 90], [94, 80]].forEach(function (p) {
+        var d = document.createElement('i'); d.style.left = p[0] + '%'; d.style.top = p[1] + '%'; stars.appendChild(d);
+      });
+      band.insertBefore(stars, band.firstChild);
+      var logos = document.querySelectorAll('.site-header .logo-img, .site-footer .logo-img');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var lastN = -1, night = false;
+      jobs.push(function () {
+        var H = window.innerHeight;
+        var x = clamp(((H - band.getBoundingClientRect().top) / H - 0.05) / 0.9, 0, 1);
+        var n = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        if (Math.abs(n - lastN) < 0.002) return;
+        lastN = n;
+        root.style.setProperty('--n', n.toFixed(3));
+        if ((n > 0.5) !== night) {
+          night = n > 0.5;
+          logos.forEach(function (img) {
+            var src = img.getAttribute('src');
+            img.setAttribute('src', night ? src.replace('logo-nyx-dark.svg', 'logo-nyx.svg') : src.replace(/logo-nyx\.svg$/, 'logo-nyx-dark.svg'));
+          });
+          if (themeMeta) themeMeta.setAttribute('content', night ? '#0d0015' : '#fbfaf5');
+        }
+      });
+    }
+
+    /* 速度で走る帯: base speed as before plus the scroll speed, rows follow the scroll
+       direction, and the big row leans clamp(v / 130, ±9)° */
+    var mqEl = document.querySelector('.mq');
+    if (mqEl) {
+      root.classList.add('fx-mq');
+      var rows = Array.prototype.map.call(mqEl.querySelectorAll('.mq-track'), function (tr, i) {
+        return { el: tr, x: 0, dir: i ? 1 : -1, secs: i ? 60 : 48, lean: !i };
+      });
+      var lastY = window.scrollY, lastT = 0, vel = 0, sign = 1, onScreen = false;
+      var tick = function (now) {
+        if (!onScreen) { lastT = 0; return; }
+        var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+        lastT = now;
+        var v = (window.scrollY - lastY) / dt; lastY = window.scrollY;
+        vel += (v - vel) * 0.18;
+        if (Math.abs(vel) > 40) sign = vel > 0 ? 1 : -1;
+        rows.forEach(function (r) {
+          var half = r.el.scrollWidth / 2;
+          r.x += r.dir * sign * (half / r.secs + Math.abs(vel) * 0.9) * dt;
+          r.x = ((r.x % half) - half) % half;
+          var sk = r.lean ? clamp(vel / 130, -9, 9) : 0;
+          r.el.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0) skewX(' + (-sk).toFixed(2) + 'deg)';
+        });
+        window.requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(function (es) {
+        var was = onScreen; onScreen = es[0].isIntersecting;
+        if (onScreen && !was) { lastY = window.scrollY; window.requestAnimationFrame(tick); }
+      }).observe(mqEl);
+    }
+
+    /* 文字ロール (mouse only): letters 0.035 s apart, 0.36 s each, cubic in-out */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      root.classList.add('fx-roll');
+      document.querySelectorAll('.global-nav > a, .btn, .text-link').forEach(function (a) {
+        var tn = Array.prototype.find.call(a.childNodes, function (c) { return c.nodeType === 3 && c.nodeValue.trim(); });
+        if (!tn) return;
+        var word = tn.nodeValue.trim();
+        var wrap = document.createElement('span'); wrap.className = 'tr';
+        ['tr-a', 'tr-b'].forEach(function (cls) {
+          var layer = document.createElement('span'); layer.className = cls;
+          if (cls === 'tr-b') layer.setAttribute('aria-hidden', 'true');
+          Array.from(word).forEach(function (ch, i) { var e = document.createElement('i'); e.textContent = ch; e.style.setProperty('--i', i); layer.appendChild(e); });
+          wrap.appendChild(layer);
+        });
+        a.replaceChild(wrap, tn);
+      });
+    }
+
+    kick();
+  }
+
   /* contact form */
   var form = document.getElementById('contact-form');
   if (!form) return;

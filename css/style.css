@@ -130,7 +130,7 @@ main:has(> .hero:first-child), main:has(> .page-hero:first-child) { padding-top:
 .nav-open .global-nav { opacity: 1; visibility: visible; transform: none; }
 .nav-open body { overflow: hidden; }
 .global-nav a { display: flex; align-items: baseline; justify-content: space-between; padding: 17px 2px; border-bottom: 1px solid var(--line-soft); font-family: var(--mincho); font-size: 17px; font-weight: 600; color: var(--head); }
-.global-nav a span { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .24em; color: var(--red-text); }
+.global-nav a > span:not(.tr) { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .24em; color: var(--red-text); }
 .global-nav a[aria-current="page"] { color: var(--red-text); }
 .global-nav .nav-cta[aria-current="page"] { color: var(--kinari); }
 .global-nav .nav-cta { margin-top: 22px; justify-content: center; border: 0; background: var(--shikkoku); color: var(--kinari); font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .14em; transition: background-color .35s var(--ease); }
@@ -582,6 +582,57 @@ main { display: block; padding-top: var(--header-h); }
 .js .biz-card.reveal::after { transform: scaleX(0); }
 .js .biz-card.reveal.in::after { transform: scaleX(.12); transition-delay: calc(var(--d, 0s) + .4s); }
 
+/* ---------- motion (main.js adds each class; none of it runs for reduced motion) ----------
+   参考: Motion Prompt #146 / #148 / #243 / #156 (MIT) https://showheyohtaki.github.io/motion-prompt/ */
+/* 墨入れ: 見出しがスクロールに合わせて1字ずつ、淡墨から墨へ */
+.fx-ink .ink-ch { color: color-mix(in srgb, currentColor calc(var(--k, 0) * 100%), color-mix(in srgb, currentColor 14%, transparent)); }
+
+/* 夜になる: お問い合わせの帯が来ると、ページ全体が生成りから漆黒へ（--n: 0→1） */
+.fx-night {
+  --bg: color-mix(in srgb, #fbfaf5, #0d0015 calc(var(--n, 0) * 100%));
+  --fg: color-mix(in srgb, #0d0015, #fbfaf5 calc(var(--n, 0) * 100%));
+  --head: var(--fg);
+  --text: color-mix(in srgb, #433d3c, rgba(251, 250, 245, .74) calc(var(--n, 0) * 100%));
+  --line: color-mix(in srgb, rgba(13, 0, 21, .16), rgba(251, 250, 245, .2) calc(var(--n, 0) * 100%));
+  --line-soft: color-mix(in srgb, rgba(13, 0, 21, .08), rgba(251, 250, 245, .11) calc(var(--n, 0) * 100%));
+  background: var(--bg);
+}
+.fx-night :is(body, .section, .page-hero, .cta-band, .site-footer, .mq) { background-color: var(--bg); }
+.fx-night.scrolled .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+.fx-night.nav-open .site-header { background: var(--bg); }
+@media (max-width: 959px) { .fx-night .global-nav { background: var(--bg); } } /* 開いたメニューの地も夜に */
+.fx-night .cta-band h2 { color: var(--head); }
+.fx-night .cta-band p, .fx-night :is(.footer-brand p, .footer-nav a) { color: var(--text); }
+.fx-night .cta-band::before {
+  background: radial-gradient(circle, var(--bg) 0 58%, transparent 59%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, rgba(13, 0, 21, .28), rgba(251, 250, 245, .34) calc(var(--n, 0) * 100%)), 0 0 60px 6px color-mix(in srgb, rgba(13, 0, 21, .04), rgba(251, 250, 245, .07) calc(var(--n, 0) * 100%));
+}
+.fx-night .cta-band::after { filter: invert(var(--n, 0)); }
+.fx-night .copyright { color: color-mix(in srgb, #727171, rgba(251, 250, 245, .5) calc(var(--n, 0) * 100%)); }
+.fx-night :is(.cta-band, .site-footer) .btn:not(.btn-ghost), .fx-night .global-nav .nav-cta { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.fx-night .lang-switch [aria-current="true"] { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .fx-night .btn:hover, .fx-night .global-nav .nav-cta:hover { color: #fbfaf5; background: var(--koki); } }
+.fx-stars { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--n, 0); }
+.fx-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fbfaf5; animation: twinkle 4s ease-in-out infinite; }
+.fx-stars i:nth-child(2n) { animation-duration: 5.5s; animation-delay: 1.2s; }
+.fx-stars i:nth-child(3n) { animation-duration: 3.6s; animation-delay: .6s; width: 1.5px; height: 1.5px; }
+
+/* 速度で走る帯: main.js が位置と傾きを毎フレーム決める */
+.fx-mq .mq-track { animation: none; will-change: transform; }
+
+/* 文字ロール: 文字が1字ずつ上へ抜け、同じ語が下から入る（メニュー・リンクは深緋で） */
+.fx-roll .tr { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+.fx-roll .tr, .fx-roll .tr > span { font: inherit; color: inherit; letter-spacing: inherit; } /* メニューの <span> 用の装飾を受けない */
+.fx-roll .tr > span { display: block; white-space: pre; }
+.fx-roll .tr-b { position: absolute; inset: 0; }
+.fx-roll .tr i { display: inline-block; font-style: normal; transition: transform .36s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .035s); }
+.fx-roll .tr-b i { transform: translateY(100%); }
+.fx-roll .global-nav a:not(.nav-cta) .tr-b, .fx-roll .text-link .tr-b { color: var(--koki); }
+@media (hover: hover) {
+  .fx-roll :is(a, button):hover .tr-a i { transform: translateY(-100%); }
+  .fx-roll :is(a, button):hover .tr-b i { transform: none; }
+}
+
 /* 5) page transitions */
 @view-transition { navigation: auto; }
 @keyframes vt-out { to { opacity: 0; } }
@@ -637,7 +688,7 @@ main { display: block; padding-top: var(--header-h); }
   .nav-toggle { display: none; }
   .global-nav { position: static; inset: auto; opacity: 1; visibility: visible; transform: none; background: none; border: 0; padding: 0; min-height: 0; overflow: visible; display: flex; align-items: center; gap: 36px; }
   .global-nav a { padding: 6px 0; border: 0; font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .12em; color: var(--head); display: block; position: relative; }
-  .global-nav a span { display: none; }
+  .global-nav a > span:not(.tr) { display: none; }
   .global-nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--koki); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
   .global-nav a[aria-current="page"]::after, .global-nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
   .global-nav a[aria-current="page"] { color: var(--head); }
@@ -752,7 +803,7 @@ html:lang(en) .hero h1 { font-size: clamp(32px, 9vw, 74px); font-weight: 500; }
 html:lang(en) .hero h1 em { font-style: italic; }
 html:lang(en) .section-title, html:lang(en) .service-head h2, html:lang(en) .page-hero h1 { font-size: clamp(30px, 7vw, 48px); }
 html:lang(en) .biz-card h3, html:lang(en) .flow b, html:lang(en) .block-title, html:lang(en) .side-box h2, html:lang(en) .privacy h2, html:lang(en) .profile dt, html:lang(en) .global-nav a { font-size: 1.22em; letter-spacing: .02em; }
-html:lang(en) .global-nav a span { display: none; }
+html:lang(en) .global-nav a > span:not(.tr) { display: none; }
 @media (min-width: 960px) {
   html:lang(en) .global-nav a { font-size: 14px; font-family: var(--sans); }
   html:lang(en) .hero h1 { font-size: clamp(46px, 4.5vw, 60px); } /* 60px まで：“What you want to say,” が 560px の欄に 1 行で収まる */
